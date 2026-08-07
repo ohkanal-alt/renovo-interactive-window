@@ -76,7 +76,7 @@ function RenovoPage() {
     window.setTimeout(() => navigate({ to: "/aplicativo" }), 900);
   }, [navigate]);
 
-  const folio = folios[page];
+  const folio = folios[page] ?? folios[0]!;
 
   return (
     <main className="relative overflow-hidden">
