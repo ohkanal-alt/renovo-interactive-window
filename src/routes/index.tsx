@@ -29,14 +29,16 @@ type Folio = { chapter: string; title: string; left: string[]; right: string[] }
 const folios: Folio[] = [
   {
     chapter: "Fólio I",
-    title: "O Anseio",
+    title: "A Origem",
     left: [
-      "Quem não anseia um Mundo melhor? Mas para tê-lo, primeiro, demanda que às pessoas se tornem melhores.",
-      "Para tanto: é necessário que todos atinjam seu potencial mental máximo; e, também, amplie à percepção da realidade no entorno.",
+      "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores, que utilizando-se de uma IA [se me lembro, foi a Axioma], realizaram estudos investigativos, objetivando descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá / Evangelhos).",
+      "Esse conceito não é inédito, ao contrário, faz parte do imaginário popular de longa data.",
+      "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto para mais dois Escritos Sagrados, de outras duas crenças; e utilizando-me de outra Inteligência [revelada em nosso conteúdo, apenas], obtive um sucesso extraordinário.",
     ],
     right: [
-      "Para que tudo isso seja possível, precisamos, ainda, de um tempo de vida maior, por aqui.",
-      "Renovo é o começo desse caminho: a renovação do corpo, da mente e da percepção.",
+      "Rapidamente, registrei o resultado gerado desse cruzamento de dados: dessas Escrituras; preservando assim a autoria.",
+      "Também, fundei uma organização religiosa (Movimento Holístico), visando sistematizar, tecnicamente, os dados obtidos para uma organizada divulgação; e desenvolvi um aplicativo, como: forma prática e providencial de distribuição, para alcance e disponibilidade mundial.",
+      "Ação do Paraíso",
     ],
   },
   {
