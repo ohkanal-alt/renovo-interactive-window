@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
+import logoGold from "@/assets/logo-gold.png.asset.json";
+
 const nav = [
   { to: "/", label: "Renovo" },
   { to: "/aplicativo", label: "Aplicativo" },
