@@ -49,6 +49,14 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border/60 py-12">
       <div className="mx-auto max-w-5xl px-6 text-center">
         <div className="rule-gold mx-auto mb-6 w-24" />
+        <img
+          src={logoGold.url}
+          alt="Logo Ação do Paraíso"
+          width={56}
+          height={56}
+          loading="lazy"
+          className="mx-auto mb-3 h-14 w-14"
+        />
         <p className="font-display text-lg text-muted-foreground">Ação do Paraíso</p>
         <p className="mt-2 text-xs tracking-widest text-muted-foreground uppercase">
           Movimento ultrarreligioso · Itabuna — Bahia — Brasil
