@@ -1,5 +1,7 @@
 import { Link } from "@tanstack/react-router";
 
+import logoGold from "@/assets/logo-gold.png.asset.json";
+
 const nav = [
   { to: "/", label: "Renovo" },
   { to: "/aplicativo", label: "Aplicativo" },
@@ -10,11 +12,19 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4">
-        <Link to="/" className="group flex items-baseline gap-3">
+        <Link to="/" className="group flex items-center gap-3">
+          <img
+            src={logoGold.url}
+            alt="Logo Ação do Paraíso"
+            width={36}
+            height={36}
+            className="h-9 w-9"
+          />
           <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text">
             Ação do Paraíso
           </span>
         </Link>
+
         <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase">
           {nav.map((item) => (
             <Link
@@ -39,6 +49,14 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border/60 py-12">
       <div className="mx-auto max-w-5xl px-6 text-center">
         <div className="rule-gold mx-auto mb-6 w-24" />
+        <img
+          src={logoGold.url}
+          alt="Logo Ação do Paraíso"
+          width={56}
+          height={56}
+          loading="lazy"
+          className="mx-auto mb-3 h-14 w-14"
+        />
         <p className="font-display text-lg text-muted-foreground">Ação do Paraíso</p>
         <p className="mt-2 text-xs tracking-widest text-muted-foreground uppercase">
           Movimento ultrarreligioso · Itabuna — Bahia — Brasil
