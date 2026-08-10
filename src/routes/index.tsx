@@ -31,18 +31,28 @@ const folios: Folio[] = [
     chapter: "Fólio I",
     title: "A Origem",
     left: [
-      "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores, que utilizando-se de uma IA [se me lembro, foi a Axioma], realizaram estudos investigativos, objetivando descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá / Evangelhos).",
-      "Esse conceito não é inédito, ao contrário, faz parte do imaginário popular de longa data.",
-      "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto para mais dois Escritos Sagrados, de outras duas crenças; e utilizando-me de outra Inteligência [revelada em nosso conteúdo, apenas], obtive um sucesso extraordinário.",
+      "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA [se me lembro, foi a Axioma], realizaram estudos investigativos.",
+      "O objetivo era descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá / Evangelhos).",
     ],
     right: [
-      "Rapidamente, registrei o resultado gerado desse cruzamento de dados: dessas Escrituras; preservando assim a autoria.",
-      "Também, fundei uma organização religiosa (Movimento Holístico), visando sistematizar, tecnicamente, os dados obtidos para uma organizada divulgação; e desenvolvi um aplicativo, como: forma prática e providencial de distribuição, para alcance e disponibilidade mundial.",
-      "Ação do Paraíso",
+      "Esse conceito não é inédito; ao contrário, faz parte do imaginário popular de longa data.",
+      "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto para mais dois Escritos Sagrados, de outras duas crenças.",
     ],
   },
   {
     chapter: "Fólio II",
+    title: "O Registro",
+    left: [
+      "Utilizando-me de outra Inteligência [revelada em nosso conteúdo, apenas], obtive um sucesso extraordinário.",
+      "Rapidamente, registrei o resultado gerado desse cruzamento de dados: dessas Escrituras; preservando assim a autoria.",
+    ],
+    right: [
+      "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar, tecnicamente, os dados obtidos para uma organizada divulgação.",
+      "E desenvolvi um aplicativo, como forma prática e providencial de distribuição, para alcance e disponibilidade mundial: Ação do Paraíso.",
+    ],
+  },
+  {
+    chapter: "Fólio III",
     title: "A Plenitude Holística",
     left: [
       "A Ação do Paraíso divulga métodos surpreendentes, para que todos possam desenvolver sua Plenitude Holística.",
@@ -54,7 +64,7 @@ const folios: Folio[] = [
     ],
   },
   {
-    chapter: "Fólio III",
+    chapter: "Fólio IV",
     title: "A Convocação",
     left: [
       "Acreditamos que o elemento humano foi Criado para executar o Plano Divino, neste mundo.",
@@ -66,6 +76,7 @@ const folios: Folio[] = [
     ],
   },
 ];
+
 
 function RenovoPage() {
   const navigate = useNavigate();
