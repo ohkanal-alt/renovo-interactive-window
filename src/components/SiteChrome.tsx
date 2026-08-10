@@ -25,7 +25,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase">
+        <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase text-shadow-soft">
           {nav.map((item) => (
             <Link
               key={item.to}
