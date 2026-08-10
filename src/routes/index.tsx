@@ -139,7 +139,7 @@ function RenovoPage() {
                   height={1280}
                   className="w-full"
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent px-6 pt-14 pb-6 text-[0.66rem] tracking-[0.35em] text-primary uppercase">
+                <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent px-6 pt-14 pb-6 text-[0.66rem] tracking-[0.35em] text-primary uppercase text-shadow-strong">
                   Abrir o livro
                 </span>
               </button>
