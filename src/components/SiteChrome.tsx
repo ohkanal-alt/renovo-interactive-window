@@ -20,7 +20,7 @@ export function SiteHeader() {
             height={36}
             className="h-9 w-9"
           />
-          <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text">
+          <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text text-shadow-soft">
             Ação do Paraíso
           </span>
         </Link>
