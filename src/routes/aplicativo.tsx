@@ -38,7 +38,7 @@ function AplicativoPage() {
           <p className="text-[0.66rem] tracking-[0.42em] text-muted-foreground uppercase">
             Ação do Paraíso
           </p>
-          <h1 className="mt-5 font-display text-5xl leading-tight gilt-text sm:text-6xl">
+          <h1 className="mt-5 font-display text-5xl leading-tight gilt-text text-shadow-strong sm:text-6xl">
             Quem não anseia um Mundo melhor?
           </h1>
           <div className="rule-gold mx-auto mt-8 w-40" />
