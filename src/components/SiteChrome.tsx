@@ -20,12 +20,12 @@ export function SiteHeader() {
             height={36}
             className="h-9 w-9"
           />
-          <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text text-shadow-soft">
+          <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text text-3d">
             Ação do Paraíso
           </span>
         </Link>
 
-        <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase text-shadow-soft">
+        <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase text-3d">
           {nav.map((item) => (
             <Link
               key={item.to}
