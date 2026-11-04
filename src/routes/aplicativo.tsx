@@ -57,7 +57,7 @@ function AplicativoPage() {
           Plenitude Holística.
         </h2>
         <p className="mt-6 text-muted-foreground">
-          Difícil crer?!? Instale o Aplicativo em de seu dispositivo móvel ou PC, e VEJA!
+          Difícil crer?!? Instale o Aplicativo em de seu dispositivo móvel ou desktop e VEJA!
         </p>
 
         <div className="mt-10 overflow-hidden rounded-sm border border-border">
