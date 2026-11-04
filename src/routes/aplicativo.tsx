@@ -98,7 +98,9 @@ function AplicativoPage() {
             Opção de idiomas — tradução parcial do conteúdo
           </p>
           <p className="mt-4 font-display text-2xl text-foreground">Inglês · Árabe · Hebraico</p>
-          <p className="mt-2 text-xs tracking-widest text-muted-foreground uppercase">Em breve</p>
+          <p className="mt-2 text-xs tracking-widest text-muted-foreground">
+            Aplicativo multiplataforma compatível com todos os dispositivos: VEJA
+          </p>
         </div>
 
         <p className="mt-10 text-sm text-primary">
