@@ -77,7 +77,7 @@ function ParceriaPage() {
           Veja
         </a>
         <p className="mt-6 text-sm text-muted-foreground">
-          Venha fazer parte deste time e juntos mandar brasa!
+          Faça parte deste time e juntos mandaremos brasa!
         </p>
       </div>
     </main>
