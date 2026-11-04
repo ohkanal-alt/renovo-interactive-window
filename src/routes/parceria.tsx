@@ -67,13 +67,14 @@ function ParceriaPage() {
       <div className="mt-14 rounded-sm border border-primary/25 bg-card/60 p-8 text-center">
         <p className="text-foreground">Não perca tempo!</p>
         <p className="mt-3 text-sm text-muted-foreground">
-          Envie seu nome e contato [preferencial] para:
+          Melhorar o mundo será mais fácil do que pensa:
         </p>
         <a
-          href="mailto:parceria@acaodoparaiso.org"
-          className="mt-4 inline-block font-display text-2xl text-primary underline-offset-8 hover:underline"
+          href="#"
+          aria-label="VEJA — em breve"
+          className="gilt-surface mt-6 inline-block rounded-sm px-12 py-3 font-display text-lg uppercase tracking-[0.3em] text-[var(--primary-foreground)] shadow-relic transition-transform hover:scale-105"
         >
-          parceria@acaodoparaiso.org
+          Veja
         </a>
         <p className="mt-6 text-sm text-muted-foreground">
           'Venha fazer parte deste time, e juntos: "mandar brasa"!

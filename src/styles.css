@@ -123,6 +123,10 @@
   color: transparent;
 }
 
+@utility gilt-surface {
+  background: var(--gradient-gilt);
+}
+
 @utility rule-gold {
   height: 1px;
   background: linear-gradient(
