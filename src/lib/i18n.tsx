@@ -149,7 +149,7 @@ const pt: Dict = {
     heroAlt: "Amanhecer dourado sobre montanhas e mar de nuvens",
     title: "Quem não anseia um Mundo melhor?",
     intro:
-      "Mas para tê-lo, primeiro, demanda que às pessoas se tornem melhores. Para tanto: é necessário que todos atinjam seu potencial mental máximo; e, também, amplie à percepção da realidade no entorno. Para que tudo isso seja possível, precisamos, ainda, de um tempo de vida maior, por aqui.",
+      "Mas, para tê-lo, é necessário, primeiro, que as pessoas se tornem melhores. Para tanto, é preciso que todos atinjam seu potencial mental máximo e, também, ampliem sua percepção da realidade ao seu redor.\n\nPara que tudo isso seja possível, precisamos, ainda, de um tempo de vida maior por aqui.",
     h2: "A Ação do Paraíso divulga métodos surpreendentes, para que todos possam desenvolver sua Plenitude Holística.",
     cta: "Difícil crer?!? Instale o Aplicativo em de seu dispositivo móvel ou desktop e VEJA!",
     p1: "O conteúdo do App, esta dividido em quatro níveis; com avaliação gratuita nas mudanças de fase. Há uma taxa para obtenção do Aplicativo — voltada à manutenção da entidade e viabilidade da causa.",
