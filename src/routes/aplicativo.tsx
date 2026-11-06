@@ -47,7 +47,11 @@ function AplicativoPage() {
             {a.title}
           </h1>
           <div className="rule-gold mx-auto mt-8 w-40" />
-          <p className="mt-8 text-base leading-relaxed text-muted-foreground">{a.intro}</p>
+          {a.intro.split("\n\n").map((para) => (
+            <p key={para} className="mt-6 text-base leading-relaxed text-muted-foreground first-of-type:mt-8">
+              {para}
+            </p>
+          ))}
         </div>
       </section>
 
