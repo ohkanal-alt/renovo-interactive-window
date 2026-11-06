@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader, SiteFooter } from "../components/SiteChrome";
+import { I18nProvider } from "../lib/i18n";
 
 
 function NotFoundComponent() {
@@ -132,6 +133,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <I18nProvider>
       <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <div className="flex-1">
@@ -140,6 +142,7 @@ function RootComponent() {
         </div>
         <SiteFooter />
       </div>
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

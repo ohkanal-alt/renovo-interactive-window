@@ -1,14 +1,16 @@
 import { Link } from "@tanstack/react-router";
 
+import { languages, useI18n } from "@/lib/i18n";
 import logoGold from "@/assets/logo-gold.png.asset.json";
 
-const nav = [
-  { to: "/", label: "Renovo" },
-  { to: "/aplicativo", label: "Aplicativo" },
-  { to: "/parceria", label: "Parceria" },
-] as const;
 
 export function SiteHeader() {
+  const { t, lang, setLang } = useI18n();
+  const nav = [
+    { to: "/", label: t.nav.renovo },
+    { to: "/aplicativo", label: t.nav.app },
+    { to: "/parceria", label: t.nav.partner },
+  ] as const;
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4">
@@ -40,11 +42,31 @@ export function SiteHeader() {
           ))}
         </nav>
       </div>
+      <div className="border-t border-border/40">
+        <div
+          role="group"
+          aria-label={t.nav.language}
+          className="mx-auto flex max-w-5xl flex-wrap items-center justify-end gap-4 px-6 py-1.5 text-[0.7rem] tracking-[0.12em]"
+        >
+          {languages.map((l) => (
+            <button
+              key={l.code}
+              onClick={() => setLang(l.code)}
+              aria-pressed={lang === l.code}
+              lang={l.code}
+              className={`transition-colors ${lang === l.code ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+      </div>
     </header>
   );
 }
 
 export function SiteFooter() {
+  const { t } = useI18n();
   return (
     <footer className="mt-24 border-t border-border/60 py-12">
       <div className="mx-auto max-w-5xl px-6 text-center">
@@ -59,20 +81,20 @@ export function SiteFooter() {
         />
         <p className="font-display text-lg text-muted-foreground">Ação do Paraíso</p>
         <p className="mt-2 text-xs tracking-widest text-muted-foreground uppercase">
-          Movimento ultrarreligioso · Itabuna — Bahia — Brasil
+          {t.footer.movement}
         </p>
 
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
-          Políticas de:{" "}
+          {t.footer.policies}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/termos"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
-            Privacidade e Termos de Uso
+            {t.footer.privacy}
           </a>
-          , de Proteção de Dados Pessoais —{" "}
+          {t.footer.dataProtection}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/lgpd"
             target="_blank"
@@ -81,14 +103,14 @@ export function SiteFooter() {
           >
             LGPD
           </a>{" "}
-          e de{" "}
+          {t.footer.and}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/cookies"
             target="_blank"
             rel="noopener noreferrer"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
-            Cookies
+            {t.footer.cookies}
           </a>
           .
         </p>
