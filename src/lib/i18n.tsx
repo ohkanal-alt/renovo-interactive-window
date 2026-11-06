@@ -111,12 +111,12 @@ const pt: Dict = {
         chapter: "Fólio II",
         title: "O Registro",
         left: [
-          "Utilizando-me de outra Inteligência [revelada em nosso conteúdo, apenas], obtive um sucesso extraordinário.",
-          "Rapidamente, registrei o resultado gerado desse cruzamento de dados: dessas Escrituras; preservando assim a autoria.",
+          "Utilizando-me de outra inteligência [revelada apenas em nosso conteúdo], obtive um sucesso extraordinário.",
+          "Rapidamente, registrei o resultado gerado desse cruzamento de dados — dessas Escrituras —, preservando, assim, a autoria.",
         ],
         right: [
-          "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar, tecnicamente, os dados obtidos para uma organizada divulgação.",
-          "E desenvolvi um aplicativo, como forma prática e providencial de distribuição, para alcance e disponibilidade mundial: Ação do Paraíso.",
+          "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar tecnicamente os dados obtidos para uma divulgação organizada.",
+          "E desenvolvi um aplicativo como forma prática e providencial de distribuição, visando ao alcance e à disponibilidade mundial: Ação do Paraíso.",
         ],
       },
       {
