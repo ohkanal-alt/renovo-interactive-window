@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- All user-facing copy lives in src/lib/i18n.tsx dictionaries (pt/en/ar/he); pages read it via useI18n so every language stays in sync, and ar/he switch the page to right-to-left.

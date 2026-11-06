@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/parceria")({
   head: () => ({
@@ -15,49 +16,37 @@ export const Route = createFileRoute("/parceria")({
         content:
           "Venha fazer parte da equipe de multiplicadores do Paraíso: cupons, cashback e retorno financeiro ao seu canal.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ParceriaPage,
 });
 
-const vantagens = [
-  "Primeira e mais importante: servir ao propósito Divino.",
-  "Colaborar de maneira efetiva na melhoria da humanidade (crença).",
-  "Acesso gratuito ao curso [App] de ingresso ao nosso Movimento.",
-  "Opção de Certificar-se [facultativo].",
-  "Distribuir CUPONS de desconto e cashback à seus seguidores.",
-  "Retorno financeiro ao seu Canal / Rede Social / Etc.",
-];
-
 function ParceriaPage() {
+  const { t } = useI18n();
+  const p = t.partner;
   return (
     <main className="mx-auto max-w-3xl px-6 py-20">
       <p className="text-[0.66rem] tracking-[0.42em] text-muted-foreground uppercase">
-        Programa de divulgação
+        {p.eyebrow}
       </p>
-      <h1 className="mt-5 font-display text-5xl gilt-text">Parceiro do Paraíso</h1>
+      <h1 className="mt-5 font-display text-5xl gilt-text">{p.title}</h1>
       <div className="rule-gold mt-7 w-40" />
 
       <div className="mt-10 space-y-6 leading-relaxed text-muted-foreground">
-        <p className="text-foreground">Seja bem-vindo!</p>
-        <p>
-          Acreditamos que o elemento humano foi Criado para executar o Plano Divino, neste mundo; e,
-          esta Obra, chegou numa etapa que se faz necessária a participação de um número substancial
-          de "operários preparados".
-        </p>
-        <p>Portanto, precisamos convocá-los. Para tal, é imprescindível: divulgação.</p>
-        <p>
-          Este programa nasce com a missão de cumprir o propósito de reunir os Eleitos para formar a
-          Força, neste Mundo, que viabilizará a Grande Fundação.
-        </p>
-        <p className="font-display text-2xl text-foreground">
-          Venha fazer parte da equipe de multiplicadores do Paraíso.
-        </p>
+        <p className="text-foreground">{p.welcome}</p>
+        <p>{p.p1}</p>
+        <p>{p.p2}</p>
+        <p>{p.p3}</p>
+        <p className="font-display text-2xl text-foreground">{p.join}</p>
       </div>
 
-      <h2 className="mt-14 text-[0.66rem] tracking-[0.32em] text-primary uppercase">Vantagens</h2>
+      <h2 className="mt-14 text-[0.66rem] tracking-[0.32em] text-primary uppercase">
+        {p.advantages}
+      </h2>
       <ul className="mt-6 grid gap-px overflow-hidden rounded-sm border border-border bg-border sm:grid-cols-2">
-        {vantagens.map((v) => (
+        {p.list.map((v) => (
           <li key={v} className="bg-card/70 p-6 text-sm leading-relaxed text-muted-foreground">
             {v}
           </li>
@@ -65,20 +54,16 @@ function ParceriaPage() {
       </ul>
 
       <div className="mt-14 rounded-sm border border-primary/25 bg-card/60 p-8 text-center">
-        <p className="text-foreground">Não perca tempo!</p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          Melhorar o mundo será mais fácil do que pensa:
-        </p>
+        <p className="text-foreground">{p.dontWait}</p>
+        <p className="mt-3 text-sm text-muted-foreground">{p.easier}</p>
         <a
           href="#"
-          aria-label="VEJA — em breve"
+          aria-label={p.see}
           className="gilt-surface mt-6 inline-block rounded-sm px-12 py-3 font-display text-lg uppercase tracking-[0.3em] text-[var(--primary-foreground)] shadow-relic transition-transform hover:scale-105"
         >
-          Veja
+          {p.see}
         </a>
-        <p className="mt-6 text-sm text-muted-foreground">
-          Faça parte deste time e juntos mandaremos brasa!
-        </p>
+        <p className="mt-6 text-sm text-muted-foreground">{p.team}</p>
       </div>
     </main>
   );

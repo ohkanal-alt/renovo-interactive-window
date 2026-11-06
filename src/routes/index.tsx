@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 import bookCover from "@/assets/book-cover.jpg";
 import parchment from "@/assets/parchment.jpg";
@@ -24,62 +25,10 @@ export const Route = createFileRoute("/")({
   component: RenovoPage,
 });
 
-type Folio = { chapter: string; title: string; left: string[]; right: string[] };
-
-const folios: Folio[] = [
-  {
-    chapter: "Fólio I",
-    title: "A Origem",
-    left: [
-      "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA [se me lembro, foi a Axioma], realizaram estudos investigativos.",
-      "O objetivo era descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá / Evangelhos).",
-    ],
-    right: [
-      "Esse conceito não é inédito; ao contrário, faz parte do imaginário popular de longa data.",
-      "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto para mais dois Escritos Sagrados, de outras duas crenças.",
-    ],
-  },
-  {
-    chapter: "Fólio II",
-    title: "O Registro",
-    left: [
-      "Utilizando-me de outra Inteligência [revelada em nosso conteúdo, apenas], obtive um sucesso extraordinário.",
-      "Rapidamente, registrei o resultado gerado desse cruzamento de dados: dessas Escrituras; preservando assim a autoria.",
-    ],
-    right: [
-      "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar, tecnicamente, os dados obtidos para uma organizada divulgação.",
-      "E desenvolvi um aplicativo, como forma prática e providencial de distribuição, para alcance e disponibilidade mundial: Ação do Paraíso.",
-    ],
-  },
-  {
-    chapter: "Fólio III",
-    title: "A Plenitude Holística",
-    left: [
-      "A Ação do Paraíso divulga métodos surpreendentes, para que todos possam desenvolver sua Plenitude Holística.",
-      "O segredo estava em todos os Escritos Sagrados — e foi reunido pelo cruzamento de suas informações.",
-    ],
-    right: [
-      "Deste cruzamento nasce a narrativa: conhecimento avançado do Plano Divino.",
-      "Toda comunicação realizada em nome de deidade carece do escrutínio humano — e do livre-arbítrio — em assimilar ou não.",
-    ],
-  },
-  {
-    chapter: "Fólio IV",
-    title: "A Convocação",
-    left: [
-      "Acreditamos que o elemento humano foi Criado para executar o Plano Divino, neste mundo.",
-      "E esta Obra chegou numa etapa que se faz necessária a participação de um número substancial de operários preparados.",
-    ],
-    right: [
-      "Difícil crer?!? Feche este livro e VEJA.",
-      "A jornada continua no Aplicativo Ação do Paraíso — quatro níveis, avaliações gratuitas nas mudanças de fase.",
-    ],
-  },
-];
-
-
 function RenovoPage() {
   const navigate = useNavigate();
+  const { t } = useI18n();
+  const folios = t.renovo.folios;
   const [opened, setOpened] = useState(false);
   const [page, setPage] = useState(0);
   const [closing, setClosing] = useState(false);
@@ -103,14 +52,14 @@ function RenovoPage() {
 
       <section className="mx-auto flex max-w-5xl flex-col items-center px-6 pt-16 pb-6 text-center">
         <p className="text-[0.66rem] tracking-[0.42em] text-muted-foreground uppercase">
-          Janela Interativa
+          {t.renovo.eyebrow}
         </p>
         <h1 className="mt-4 font-display text-6xl leading-none gilt-text sm:text-7xl">Renovo</h1>
         <div className="rule-gold mt-6 w-40" />
         <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted-foreground">
           {opened
-            ? "Percorra os fólios. Ao fechar o livro, você será conduzido ao Aplicativo."
-            : "Toque no livro para abri-lo."}
+            ? t.renovo.hintOpen
+            : t.renovo.hintClosed}
         </p>
       </section>
 
@@ -128,19 +77,19 @@ function RenovoPage() {
             {!opened ? (
               <button
                 onClick={() => setOpened(true)}
-                aria-label="Abrir o livro Renovo"
+                aria-label={t.renovo.openBook}
                 className="group relative mx-auto block w-full max-w-[340px] overflow-hidden rounded-sm ring-1 ring-primary/25 transition-transform duration-700 hover:-translate-y-2 hover:ring-primary/50"
                 style={{ boxShadow: "var(--shadow-relic)" }}
               >
                 <img
                   src={bookCover}
-                  alt="Capa de um livro antigo encadernado em couro com filigrana dourada"
+                  alt={t.renovo.coverAlt}
                   width={1024}
                   height={1280}
                   className="w-full"
                 />
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent px-6 pt-14 pb-6 text-[0.66rem] tracking-[0.35em] text-primary uppercase text-3d">
-                  Abrir o livro
+                  {t.renovo.openBook}
                 </span>
               </button>
             ) : (
@@ -151,8 +100,8 @@ function RenovoPage() {
                 {[folio.left, folio.right].map((column, ci) => (
                   <article
                     key={ci}
-                    className={`relative min-h-[26rem] px-8 py-12 text-left sm:px-12 ${
-                      ci === 0 ? "md:border-r md:border-ink/20" : ""
+                    className={`relative min-h-[26rem] px-8 py-12 text-start sm:px-12 ${
+                      ci === 0 ? "md:border-e md:border-ink/20" : ""
                     }`}
                     style={{
                       backgroundImage: `url(${parchment})`,
@@ -196,7 +145,7 @@ function RenovoPage() {
               disabled={page === 0}
               className="rounded-sm border border-border px-5 py-2 text-[0.66rem] tracking-[0.28em] uppercase transition-colors hover:border-primary/60 hover:text-primary disabled:opacity-30"
             >
-              Fólio anterior
+              {t.renovo.prev}
             </button>
 
             <div className="flex gap-2">
@@ -217,14 +166,14 @@ function RenovoPage() {
                 onClick={() => setPage((p) => p + 1)}
                 className="rounded-sm border border-border px-5 py-2 text-[0.66rem] tracking-[0.28em] uppercase transition-colors hover:border-primary/60 hover:text-primary"
               >
-                Próximo fólio
+                {t.renovo.next}
               </button>
             ) : (
               <button
                 onClick={close}
                 className="rounded-sm bg-primary px-6 py-2.5 text-[0.66rem] tracking-[0.28em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
               >
-                Fechar o livro
+                {t.renovo.close}
               </button>
             )}
           </div>
@@ -233,7 +182,7 @@ function RenovoPage() {
         {opened && !closing && page < folios.length - 1 && (
           <p className="mt-6 text-center text-xs text-muted-foreground">
             <button onClick={close} className="underline underline-offset-4 hover:text-primary">
-              Fechar o livro e ir ao Aplicativo
+              {t.renovo.closeAndGo}
             </button>
           </p>
         )}
