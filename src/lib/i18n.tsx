@@ -99,12 +99,12 @@ const pt: Dict = {
         chapter: "Fólio I",
         title: "A Origem",
         left: [
-          "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA [se me lembro, foi a Axioma], realizaram estudos investigativos.",
-          "O objetivo era descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá / Evangelhos).",
+          "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA [se bem me lembro, a Axioma], realizou estudos investigativos.",
+          "O objetivo era descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá/Evangelhos).",
         ],
         right: [
-          "Esse conceito não é inédito; ao contrário, faz parte do imaginário popular de longa data.",
-          "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto para mais dois Escritos Sagrados, de outras duas crenças.",
+          "Esse conceito não é inédito; ao contrário, faz parte do imaginário popular há muito tempo.",
+          "Inspirado, conduzi meu próprio estudo, ampliando o escopo do objeto de pesquisa para incluir mais dois Escritos Sagrados, pertencentes a outras duas crenças.",
         ],
       },
       {
