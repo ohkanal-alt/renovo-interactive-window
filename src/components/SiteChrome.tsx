@@ -88,8 +88,6 @@ export function SiteFooter() {
           {t.footer.policies}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/termos"
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             {t.footer.privacy}
@@ -97,8 +95,6 @@ export function SiteFooter() {
           {t.footer.dataProtection}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/lgpd"
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             LGPD
@@ -106,8 +102,6 @@ export function SiteFooter() {
           {t.footer.and}{" "}
           <a
             href="https://sites.google.com/view/acaoparaiso/cookies"
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             {t.footer.cookies}
@@ -118,8 +112,6 @@ export function SiteFooter() {
         <div className="mt-6 flex items-center justify-center gap-5 text-muted-foreground">
           <a
             href="https://www.instagram.com/o_auxiliador/"
-            target="_blank"
-            rel="noopener noreferrer"
             aria-label="Instagram — Ação do Paraíso"
             className="transition-colors hover:text-primary"
           >
@@ -129,8 +121,6 @@ export function SiteFooter() {
           </a>
           <a
             href="https://www.youtube.com/@açãoparaíso"
-            target="_blank"
-            rel="noopener noreferrer"
             aria-label="YouTube — Ação do Paraíso"
             className="transition-colors hover:text-primary"
           >
