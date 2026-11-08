@@ -20,6 +20,8 @@ export const Route = createFileRoute("/")({
         content:
           "Uma janela interativa em forma de livro antigo. Percorra os fólios e siga para o Aplicativo.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: RenovoPage,

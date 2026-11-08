@@ -86,26 +86,26 @@ export function SiteFooter() {
 
         <p className="mt-6 text-xs leading-relaxed text-muted-foreground">
           {t.footer.policies}{" "}
-          <a
-            href="https://sites.google.com/view/acaoparaiso/termos"
+          <Link
+            to="/privacidade"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             {t.footer.privacy}
-          </a>
+          </Link>
           {t.footer.dataProtection}{" "}
-          <a
-            href="https://sites.google.com/view/acaoparaiso/lgpd"
+          <Link
+            to="/lgpd"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             LGPD
-          </a>{" "}
+          </Link>{" "}
           {t.footer.and}{" "}
-          <a
-            href="https://sites.google.com/view/acaoparaiso/cookies"
+          <Link
+            to="/cookies"
             className="text-primary/90 underline-offset-4 hover:underline"
           >
             {t.footer.cookies}
-          </a>
+          </Link>
           .
         </p>
 

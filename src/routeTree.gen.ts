@@ -11,7 +11,10 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AplicativoRouteImport } from './routes/aplicativo'
+import { Route as CookiesRouteImport } from './routes/cookies'
+import { Route as LgpdRouteImport } from './routes/lgpd'
 import { Route as ParceriaRouteImport } from './routes/parceria'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,40 +26,75 @@ const AplicativoRoute = AplicativoRouteImport.update({
   path: '/aplicativo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LgpdRoute = LgpdRouteImport.update({
+  id: '/lgpd',
+  path: '/lgpd',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParceriaRoute = ParceriaRouteImport.update({
   id: '/parceria',
   path: '/parceria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aplicativo': typeof AplicativoRoute
+  '/cookies': typeof CookiesRoute
+  '/lgpd': typeof LgpdRoute
   '/parceria': typeof ParceriaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aplicativo': typeof AplicativoRoute
+  '/cookies': typeof CookiesRoute
+  '/lgpd': typeof LgpdRoute
   '/parceria': typeof ParceriaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aplicativo': typeof AplicativoRoute
+  '/cookies': typeof CookiesRoute
+  '/lgpd': typeof LgpdRoute
   '/parceria': typeof ParceriaRoute
+  '/privacidade': typeof PrivacidadeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aplicativo' | '/parceria'
+  fullPaths:
+    '/' | '/aplicativo' | '/cookies' | '/lgpd' | '/parceria' | '/privacidade'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aplicativo' | '/parceria'
-  id: '__root__' | '/' | '/aplicativo' | '/parceria'
+  to: '/' | '/aplicativo' | '/cookies' | '/lgpd' | '/parceria' | '/privacidade'
+  id:
+    | '__root__'
+    | '/'
+    | '/aplicativo'
+    | '/cookies'
+    | '/lgpd'
+    | '/parceria'
+    | '/privacidade'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AplicativoRoute: typeof AplicativoRoute
+  CookiesRoute: typeof CookiesRoute
+  LgpdRoute: typeof LgpdRoute
   ParceriaRoute: typeof ParceriaRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -75,11 +113,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AplicativoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lgpd': {
+      id: '/lgpd'
+      path: '/lgpd'
+      fullPath: '/lgpd'
+      preLoaderRoute: typeof LgpdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/parceria': {
       id: '/parceria'
       path: '/parceria'
       fullPath: '/parceria'
       preLoaderRoute: typeof ParceriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -88,7 +147,10 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AplicativoRoute: AplicativoRoute,
+  CookiesRoute: CookiesRoute,
+  LgpdRoute: LgpdRoute,
   ParceriaRoute: ParceriaRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
