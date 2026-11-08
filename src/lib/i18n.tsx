@@ -623,12 +623,12 @@ const en: Dict = {
         chapter: "Folio I",
         title: "The Origin",
         left: [
-          "Some time ago, I watched a video about a group of researchers who, using an AI [if I recall, it was Axioma], carried out investigative studies.",
-          "The goal was to discover hidden codes [patterns] in ancient scrolls or books (Torah / Gospels).",
+          "Some time ago, I watched a video about a group of researchers who conducted investigative studies using an AI [if I remember correctly, Axioma].",
+          "The aim was to discover codes [patterns] hidden in ancient scrolls or books (Torah/Gospels).",
         ],
         right: [
-          "This concept is not new; on the contrary, it has long been part of the popular imagination.",
-          "Inspired, I conducted my own study, broadening its scope to two more Sacred Writings from two other faiths.",
+          "This concept is not new; on the contrary, it has been part of the popular imagination for a long time.",
+          "Inspired, I conducted my own study, expanding the scope of the research to include two additional Sacred Writings belonging to two other faiths.",
         ],
       },
       {
@@ -747,12 +747,12 @@ const ar: Dict = {
         chapter: "الورقة الأولى",
         title: "الأصل",
         left: [
-          "منذ فترة، شاهدت مقطع فيديو عن مجموعة من الباحثين الذين أجروا دراسات استقصائية باستخدام ذكاء اصطناعي [إن لم تخنّي الذاكرة، كان Axioma].",
-          "كان الهدف اكتشاف رموز [أنماط] خفية في مخطوطات أو كتب قديمة (التوراة / الأناجيل).",
+          "منذ بعض الوقت، شاهدت مقطع فيديو عن مجموعة من الباحثين الذين أجروا دراسات استقصائية باستخدام ذكاء اصطناعي [إن كنت أتذكر جيدًا، فهو Axioma].",
+          "كان الهدف اكتشاف رموز [أنماط] مخفية في لفائف أو كتب قديمة (التوراة/الأناجيل).",
         ],
         right: [
-          "هذه الفكرة ليست جديدة؛ بل هي جزء من المخيال الشعبي منذ زمن طويل.",
-          "وبإلهام منها، أجريت دراستي الخاصة، موسّعًا نطاقها لتشمل كتابين مقدّسين آخرين من عقيدتين أخريين.",
+          "هذا المفهوم ليس جديدًا؛ بل على العكس، هو جزء من المخيال الشعبي منذ زمن طويل.",
+          "وبإلهام من ذلك، أجريت دراستي الخاصة، ووسّعت نطاق البحث ليشمل نصّين مقدّسين إضافيين ينتميان إلى عقيدتين أخريين.",
         ],
       },
       {
@@ -871,12 +871,12 @@ const he: Dict = {
         chapter: "דף א׳",
         title: "המקור",
         left: [
-          "לפני זמן מה צפיתי בסרטון על קבוצת חוקרים שבעזרת בינה מלאכותית [אם אני זוכר נכון, Axioma] ערכו מחקרים חקירתיים.",
-          "המטרה הייתה לגלות צפנים [דפוסים] נסתרים במגילות או בספרים עתיקים (תורה / בשורות).",
+          "לפני זמן מה צפיתי בסרטון על קבוצת חוקרים שערכו מחקרי חקירה באמצעות בינה מלאכותית [אם אני זוכר נכון, Axioma].",
+          "המטרה הייתה לגלות קודים [דפוסים] נסתרים במגילות או בספרים עתיקים (התורה/הבשורות).",
         ],
         right: [
-          "רעיון זה אינו חדש; להפך, הוא חלק מהדמיון העממי מזה זמן רב.",
-          "בהשראתו ערכתי מחקר משלי, והרחבתי את היקפו לשני כתבי קודש נוספים משתי אמונות אחרות.",
+          "מושג זה אינו חדש; להפך, הוא חלק מהדמיון העממי זה זמן רב.",
+          "בהשראתו ערכתי מחקר משלי, והרחבתי את תחום המחקר כך שיכלול שני כתבי קודש נוספים, השייכים לשתי אמונות אחרות.",
         ],
       },
       {
