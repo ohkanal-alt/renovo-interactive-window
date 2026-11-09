@@ -13,21 +13,21 @@ export function SiteHeader() {
   ] as const;
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-6 px-6 py-4">
-        <Link to="/" className="group flex items-center gap-3">
+      <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:flex sm:justify-between sm:gap-6 sm:px-6 sm:py-4">
+        <Link to="/" className="group col-span-2 flex min-w-0 items-center justify-center gap-3 sm:justify-start">
           <img
             src={logoGold.url}
             alt="Logo Ação do Paraíso"
             width={36}
             height={36}
-            className="h-9 w-9"
+            className="h-9 w-9 shrink-0"
           />
-          <span className="font-display text-xl tracking-[0.18em] uppercase gilt-text text-3d">
+          <span className="min-w-0 font-display text-lg tracking-normal uppercase gilt-text text-3d sm:text-xl sm:tracking-[0.18em]">
             Ação do Paraíso
           </span>
         </Link>
 
-        <nav className="flex items-center gap-6 text-[0.72rem] tracking-[0.22em] uppercase text-3d">
+        <nav className="col-span-2 grid min-w-0 grid-cols-3 items-center gap-2 text-center text-[0.72rem] tracking-normal uppercase text-3d sm:flex sm:gap-6 sm:tracking-[0.22em]">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -35,7 +35,7 @@ export function SiteHeader() {
               activeOptions={{ exact: item.to === "/" }}
               activeProps={{ className: "text-primary" }}
               inactiveProps={{ className: "text-muted-foreground hover:text-foreground" }}
-              className="transition-colors"
+              className="flex min-h-11 min-w-0 items-center justify-center break-words transition-colors sm:min-h-0"
             >
               {item.label}
             </Link>

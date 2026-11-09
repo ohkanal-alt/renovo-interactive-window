@@ -71,7 +71,7 @@ function RenovoPage() {
       <section className="mx-auto max-w-5xl px-3 pb-12 sm:px-4 sm:pb-24">
         <div
           ref={bookRef}
-          className="relative mx-auto scroll-mt-28"
+          className="relative mx-auto scroll-mt-40 sm:scroll-mt-28"
           style={{ perspective: "2200px" }}
           aria-live="polite"
         >
