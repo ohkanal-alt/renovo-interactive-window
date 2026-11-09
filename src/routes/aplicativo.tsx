@@ -82,7 +82,12 @@ function AplicativoPage() {
         <div className="mt-12 rounded-sm border border-primary/25 bg-card/60 p-8">
           <p className="text-[0.66rem] tracking-[0.32em] text-primary uppercase">{a.langsLabel}</p>
           <p className="mt-4 font-display text-2xl text-foreground">{a.langsList}</p>
-          <p className="mt-2 text-xs tracking-widest text-muted-foreground">{a.multi}</p>
+          <p className="mt-2 text-xs tracking-widest text-muted-foreground">
+            {a.multi}{" "}
+            <a href="http://www.app-web.store/" className="text-primary underline underline-offset-4 hover:text-foreground">
+              {a.multiSee}
+            </a>
+          </p>
         </div>
 
         <p className="mt-10 text-sm text-primary">{a.attention}</p>
