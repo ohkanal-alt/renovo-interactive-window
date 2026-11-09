@@ -591,7 +591,7 @@ const pt: Dict = {
       "Retorno financeiro ao seu Canal / Rede Social / Etc.",
     ],
     dontWait: "Não perca tempo!",
-    easier: "Melhorar o mundo será mais fácil do que pensa:",
+    easier: "Melhorar o mundo será mais fácil do que você PENSA:",
     see: "Veja",
     team: "Faça parte deste time e juntos mandaremos brasa!",
   },
