@@ -445,6 +445,7 @@ type Dict = {
     langsLabel: string;
     langsList: string;
     multi: string;
+    multiSee: string;
     attention: string;
     warnLabel: string;
     warn: string;
@@ -558,7 +559,8 @@ const pt: Dict = {
     p4: "Então, não perca tempo, instale o ‘App Ação do Paraíso’ e boa jornada!",
     langsLabel: "Opção de idiomas — tradução parcial do conteúdo",
     langsList: "Inglês · Árabe · Hebraico",
-    multi: "Aplicativo multiplataforma compatível com todos os dispositivos: VEJA",
+    multi: "Aplicativo multiplataforma compatível com todos os dispositivos:",
+    multiSee: "VEJA",
     attention: "Atenção! Necessário conexão à internet durante o uso do aplicativo.",
     warnLabel: "Advertência:",
     warn: 'O conteúdo apresentado neste App, é fruto do cruzamento de informações dos Escritos Sagrados [o segredo estava em todos] de algumas importantes Religiões. Mas a Ação do Paraíso esclarece que não possui nenhum vínculo legal com qualquer Instituição Religiosa mencionada em sua "narrativa" — conhecimento avançado do Plano Divino —, tanto neste website, quanto em seu app. De maneira que ela, se responsabiliza exclusiva e unicamente por suas interpretações das Profecias; e, ainda, por todos os dados de terceiros, trazido por ela, incluindo, o contexto qual é inserido.',
@@ -682,7 +684,8 @@ const en: Dict = {
     p4: "So don't waste time — install the ‘Ação do Paraíso App’ and have a good journey!",
     langsLabel: "Language options — partial translation of the content",
     langsList: "English · Arabic · Hebrew",
-    multi: "Cross-platform app compatible with all devices: SEE",
+    multi: "Cross-platform app compatible with all devices:",
+    multiSee: "SEE",
     attention: "Attention! An internet connection is required while using the app.",
     warnLabel: "Disclaimer:",
     warn: 'The content presented in this App results from cross-referencing the Sacred Writings [the secret was in all of them] of several important Religions. However, Ação do Paraíso clarifies that it has no legal ties to any Religious Institution mentioned in its "narrative" — advanced knowledge of the Divine Plan — either on this website or in its app. It is therefore solely and exclusively responsible for its interpretations of the Prophecies, and for all third-party data it presents, including the context in which it is placed.',
@@ -806,7 +809,8 @@ const ar: Dict = {
     p4: "فلا تضيّع الوقت، ثبّت ‘تطبيق Ação do Paraíso’ ورحلة موفّقة!",
     langsLabel: "خيارات اللغة — ترجمة جزئية للمحتوى",
     langsList: "الإنجليزية · العربية · العبرية",
-    multi: "تطبيق متعدد المنصات متوافق مع جميع الأجهزة: انظر",
+    multi: "تطبيق متعدد المنصات متوافق مع جميع الأجهزة:",
+    multiSee: "انظر",
     attention: "تنبيه! يلزم الاتصال بالإنترنت أثناء استخدام التطبيق.",
     warnLabel: "إخلاء مسؤولية:",
     warn: "المحتوى المقدّم في هذا التطبيق هو ثمرة مقاطعة معلومات الكتب المقدّسة [كان السرّ فيها جميعًا] لعدد من الأديان المهمّة. لكن Ação do Paraíso توضّح أنها لا تربطها أي صلة قانونية بأي مؤسسة دينية مذكورة في «روايتها» — المعرفة المتقدّمة بالخطة الإلهية — سواء في هذا الموقع أو في تطبيقها. وبالتالي فهي المسؤولة الوحيدة والحصرية عن تفسيراتها للنبوءات، وعن جميع بيانات الأطراف الثالثة التي تقدّمها، بما في ذلك السياق الذي توضع فيه.",
@@ -930,7 +934,8 @@ const he: Dict = {
     p4: "אז אל תבזבזו זמן, התקינו את ‘אפליקציית Ação do Paraíso’ ומסע מוצלח!",
     langsLabel: "אפשרויות שפה — תרגום חלקי של התוכן",
     langsList: "אנגלית · ערבית · עברית",
-    multi: "אפליקציה רב־פלטפורמית התואמת לכל המכשירים: ראו",
+    multi: "אפליקציה רב־פלטפורמית התואמת לכל המכשירים:",
+    multiSee: "ראו",
     attention: "שימו לב! נדרש חיבור לאינטרנט בזמן השימוש באפליקציה.",
     warnLabel: "הבהרה:",
     warn: "התוכן המוצג באפליקציה זו הוא פרי הצלבת מידע מכתבי הקודש [הסוד היה בכולם] של כמה דתות חשובות. אך Ação do Paraíso מבהירה כי אין לה כל קשר משפטי לשום מוסד דתי המוזכר ב״נרטיב״ שלה — ידע מתקדם על התוכנית האלוהית — לא באתר זה ולא באפליקציה. לפיכך היא האחראית הבלעדית לפרשנויותיה לנבואות, ולכל נתוני הצד השלישי שהיא מביאה, כולל ההקשר שבו הם מוצגים.",
