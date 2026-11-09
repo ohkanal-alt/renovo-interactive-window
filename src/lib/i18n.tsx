@@ -587,7 +587,7 @@ const pt: Dict = {
       "Colaborar de maneira efetiva na melhoria da humanidade (crença).",
       "Acesso gratuito ao curso [App] de ingresso ao nosso Movimento.",
       "Opção de Certificar-se [facultativo].",
-      "Distribuir CUPONS de desconto e cashback à seus seguidores.",
+      "Distribuir CUPONS de desconto a seus seguidores.",
       "Retorno financeiro ao seu Canal / Rede Social / Etc.",
     ],
     dontWait: "Não perca tempo!",
