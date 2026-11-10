@@ -9,6 +9,16 @@ export const languages: { code: Lang; label: string }[] = [
   { code: "he", label: "עברית" },
 ];
 
+// Renders copy with *asterisks* around the words that should be emphasized.
+export function RichText({ text, className }: { text: string; className?: string }) {
+  const parts = text.split("*");
+  return (
+    <span className={className}>
+      {parts.map((part, i) => (i % 2 === 1 ? <em key={i}>{part}</em> : part))}
+    </span>
+  );
+}
+
 export type Folio = { chapter: string; title: string; left: string[]; right: string[] };
 
 export type PolicyKey = "privacy" | "lgpd" | "cookies";
@@ -593,7 +603,7 @@ const pt: Dict = {
       "Retorno financeiro ao seu Canal / Rede Social / Etc.",
     ],
     dontWait: "Não perca tempo!",
-    easier: "Melhorar o mundo será mais fácil do que você PENSA:",
+    easier: "Melhorar o mundo será mais fácil do que você *pensa*:",
     see: "Veja",
     team: "Faça parte deste time e juntos mandaremos brasa!",
   },
@@ -718,7 +728,7 @@ const en: Dict = {
       "Financial return for your Channel / Social Network / Etc.",
     ],
     dontWait: "Don't waste time!",
-    easier: "Improving the world will be easier than you think:",
+    easier: "Improving the world will be easier than you *think*:",
     see: "See",
     team: "Join this team and together we'll go all in!",
   },
@@ -843,7 +853,7 @@ const ar: Dict = {
       "عائد مالي لقناتك / شبكتك الاجتماعية / إلخ.",
     ],
     dontWait: "لا تضيّع الوقت!",
-    easier: "تحسين العالم أسهل مما تظن:",
+    easier: "تحسين العالم أسهل مما *تظن*:",
     see: "انظر",
     team: "انضم إلى هذا الفريق ومعًا سننطلق بكل قوة!",
   },
@@ -968,7 +978,7 @@ const he: Dict = {
       "תשואה כספית לערוץ / לרשת החברתית / וכו׳.",
     ],
     dontWait: "אל תבזבזו זמן!",
-    easier: "לשפר את העולם יהיה קל יותר משאתם חושבים:",
+    easier: "לשפר את העולם יהיה קל יותר משאתם *חושבים*:",
     see: "ראו",
     team: "הצטרפו לצוות הזה ויחד נצא במלוא הכוח!",
   },

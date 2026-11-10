@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, RichText } from "@/lib/i18n";
 
 export const Route = createFileRoute("/parceria")({
   head: () => ({
@@ -55,7 +55,9 @@ function ParceriaPage() {
 
       <div className="mt-14 rounded-sm border border-primary/25 bg-card/60 p-8 text-center">
         <p className="text-foreground">{p.dontWait}</p>
-        <p className="mt-3 text-sm text-muted-foreground">{p.easier}</p>
+        <p className="mt-3 text-sm text-muted-foreground">
+          <RichText text={p.easier} />
+        </p>
         <a
           href="#"
           aria-label={p.see}
