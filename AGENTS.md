@@ -12,3 +12,4 @@
 - All user-facing copy lives in src/lib/i18n.tsx dictionaries (pt/en/ar/he); pages read it via useI18n so every language stays in sync, and ar/he switch the page to right-to-left.
 - Legal document routes share PolicyPage and read the supplied original-language documents through each i18n dictionary; explicit article language/direction preserves the source legal text without unofficial translations.
 - Renovo stacks its two folio pages below the tablet breakpoint and uses touch-sized Button controls; mobile folio changes return to the book start so reading resumes at the new text.
+- Emphasized words in dictionary copy are written as *asterisks* and rendered through RichText from src/lib/i18n.tsx, so italics carry across every language instead of being hardcoded in components.
