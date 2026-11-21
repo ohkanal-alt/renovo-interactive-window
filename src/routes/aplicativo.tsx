@@ -1,32 +1,28 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import dawn from "@/assets/dawn.jpg";
-import { useI18n } from "@/lib/i18n";
+import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 
 export const Route = createFileRoute("/aplicativo")({
-  head: () => ({
-    meta: [
-      { title: "Aplicativo — Ação do Paraíso" },
-      {
-        name: "description",
-        content:
-          "Instale o App Ação do Paraíso: quatro níveis de conteúdo, avaliações gratuitas nas mudanças de fase e métodos para a Plenitude Holística.",
-      },
-      { property: "og:title", content: "Aplicativo — Ação do Paraíso" },
-      {
-        property: "og:description",
-        content:
-          "Quatro níveis, avaliações gratuitas e métodos surpreendentes para desenvolver sua Plenitude Holística.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const meta = dictionaries[currentLang()].meta.app;
+    return {
+      meta: [
+        { title: meta.title },
+        { name: "description", content: meta.description },
+        { property: "og:title", content: meta.title },
+        { property: "og:description", content: meta.description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: AplicativoPage,
 });
 
 function AplicativoPage() {
   const { t } = useI18n();
+  usePageMeta("app");
   const a = t.app;
   return (
     <main>

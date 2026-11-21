@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PolicyPage } from "@/components/PolicyPage";
-import { dictionaries } from "@/lib/i18n";
+import { dictionaries, usePageMeta } from "@/lib/i18n";
 
 export const Route = createFileRoute("/privacidade")({
   head: () => {
@@ -23,5 +23,6 @@ export const Route = createFileRoute("/privacidade")({
 });
 
 function Page() {
+  usePageMeta("privacy");
   return <PolicyPage policy="privacy" />;
 }

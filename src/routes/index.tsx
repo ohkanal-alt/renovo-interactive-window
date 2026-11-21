@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useRef, useState } from "react";
-import { useI18n } from "@/lib/i18n";
+import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
 
@@ -8,30 +8,26 @@ import bookCover from "@/assets/book-cover.jpg";
 import parchment from "@/assets/parchment.jpg";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Renovo — Ação do Paraíso" },
-      {
-        name: "description",
-        content:
-          "Renovo: abra o livro e percorra os fólios do Plano Divino. Ao fechá-lo, siga para o Aplicativo Ação do Paraíso.",
-      },
-      { property: "og:title", content: "Renovo — Ação do Paraíso" },
-      {
-        property: "og:description",
-        content:
-          "Uma janela interativa em forma de livro antigo. Percorra os fólios e siga para o Aplicativo.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const meta = dictionaries[currentLang()].meta.home;
+    return {
+      meta: [
+        { title: meta.title },
+        { name: "description", content: meta.description },
+        { property: "og:title", content: meta.title },
+        { property: "og:description", content: meta.description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: RenovoPage,
 });
 
 function RenovoPage() {
   const navigate = useNavigate();
   const { t } = useI18n();
+  usePageMeta("home");
   const folios = t.renovo.folios;
   const [opened, setOpened] = useState(false);
   const [page, setPage] = useState(0);

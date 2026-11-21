@@ -1,30 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useI18n, RichText } from "@/lib/i18n";
+import { dictionaries, currentLang, useI18n, usePageMeta, RichText } from "@/lib/i18n";
 
 export const Route = createFileRoute("/parceria")({
-  head: () => ({
-    meta: [
-      { title: "Parceiro do Paraíso — Ação do Paraíso" },
-      {
-        name: "description",
-        content:
-          "Programa Parceiro do Paraíso: cupons de desconto e cashback para sua audiência, retorno financeiro ao seu canal e acesso gratuito ao App.",
-      },
-      { property: "og:title", content: "Parceiro do Paraíso" },
-      {
-        property: "og:description",
-        content:
-          "Venha fazer parte da equipe de multiplicadores do Paraíso: cupons, cashback e retorno financeiro ao seu canal.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () => {
+    const meta = dictionaries[currentLang()].meta.partner;
+    return {
+      meta: [
+        { title: meta.title },
+        { name: "description", content: meta.description },
+        { property: "og:title", content: meta.title },
+        { property: "og:description", content: meta.description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
+  },
   component: ParceriaPage,
 });
 
 function ParceriaPage() {
   const { t } = useI18n();
+  usePageMeta("partner");
   const p = t.partner;
   return (
     <main className="mx-auto max-w-3xl px-6 py-20">

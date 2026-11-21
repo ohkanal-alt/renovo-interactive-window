@@ -419,8 +419,12 @@ const legalDocuments: Record<PolicyKey, PolicyDocument> = {
   }
 };
 
+export type PageKey = "home" | "app" | "partner" | "privacy" | "lgpd" | "cookies";
+export type PageMeta = { title: string; description: string };
+
 type Dict = {
   legal: Record<PolicyKey, PolicyDocument>;
+  meta: Record<PageKey, PageMeta>;
   nav: { renovo: string; app: string; partner: string; language: string };
   footer: {
     movement: string;
@@ -484,8 +488,99 @@ type Dict = {
   };
 };
 
+// Browser-tab titles and search-engine summaries, one per language.
+// Legal pages keep their supplied document title verbatim in every language.
+const legalMetaTitles: Record<"privacy" | "lgpd" | "cookies", PageMeta> = {
+  privacy: {
+    title: "Política de Privacidade e Termos de Uso — Ação do Paraíso",
+    description: "",
+  },
+  lgpd: {
+    title: "Política de Proteção de Dados Pessoais - LGPD — Ação do Paraíso",
+    description: "",
+  },
+  cookies: { title: "Cookies — Ação do Paraíso", description: "" },
+};
+
+const metaPt: Record<PageKey, PageMeta> = {
+  home: {
+    title: "Renovo — Ação do Paraíso",
+    description:
+      "Renovo: abra o livro e percorra os fólios do Plano Divino. Ao fechá-lo, siga para o Aplicativo Ação do Paraíso.",
+  },
+  app: {
+    title: "Aplicativo — Ação do Paraíso",
+    description:
+      "Instale o App Ação do Paraíso: quatro níveis de conteúdo, avaliações gratuitas nas mudanças de fase e métodos para a Plenitude Holística.",
+  },
+  partner: {
+    title: "Parceiro do Paraíso — Ação do Paraíso",
+    description:
+      "Programa Parceiro do Paraíso: cupons de desconto para sua audiência, retorno financeiro ao seu canal e acesso gratuito ao App.",
+  },
+  ...legalMetaTitles,
+};
+
+const metaEn: Record<PageKey, PageMeta> = {
+  home: {
+    title: "Renovo — Ação do Paraíso",
+    description:
+      "Renovo: open the book and read through the folios of the Divine Plan. When you close it, continue to the Ação do Paraíso App.",
+  },
+  app: {
+    title: "App — Ação do Paraíso",
+    description:
+      "Install the Ação do Paraíso App: four levels of content, free assessments at each phase change, and methods for Holistic Fullness.",
+  },
+  partner: {
+    title: "Paradise Partner — Ação do Paraíso",
+    description:
+      "Paradise Partner Program: discount coupons for your audience, financial return to your channel, and free access to the App.",
+  },
+  ...legalMetaTitles,
+};
+
+const metaAr: Record<PageKey, PageMeta> = {
+  home: {
+    title: "رينوفو — Ação do Paraíso",
+    description:
+      "رينوفو: افتح الكتاب وتصفّح أوراق الخطة الإلهية. وعند إغلاقه، انتقل إلى تطبيق Ação do Paraíso.",
+  },
+  app: {
+    title: "التطبيق — Ação do Paraíso",
+    description:
+      "ثبّت تطبيق Ação do Paraíso: أربعة مستويات من المحتوى، وتقييمات مجانية عند تغيّر المراحل، وأساليب مدهشة لتنمية الكمال الشمولي.",
+  },
+  partner: {
+    title: "شريك الفردوس — Ação do Paraíso",
+    description:
+      "برنامج شريك الفردوس: قسائم خصم لجمهورك، وعائد مالي لقناتك، ووصول مجاني إلى التطبيق.",
+  },
+  ...legalMetaTitles,
+};
+
+const metaHe: Record<PageKey, PageMeta> = {
+  home: {
+    title: "רנובו — Ação do Paraíso",
+    description:
+      "רנובו: פתחו את הספר ועברו בין דפי התוכנית האלוהית. בסגירתו, המשיכו לאפליקציית Ação do Paraíso.",
+  },
+  app: {
+    title: "האפליקציה — Ação do Paraíso",
+    description:
+      "התקינו את אפליקציית Ação do Paraíso: ארבע רמות של תוכן, הערכות חינם בכל שינוי שלב, ושיטות מפתיעות לפיתוח השלמות ההוליסטית.",
+  },
+  partner: {
+    title: "שותף גן העדן — Ação do Paraíso",
+    description:
+      "תוכנית שותפי גן העדן: קופוני הנחה לעוקבים שלכם, הכנסה כספית לערוץ שלכם, וגישה חינם לאפליקציה.",
+  },
+  ...legalMetaTitles,
+};
+
 const pt: Dict = {
   legal: legalDocuments,
+  meta: metaPt,
   nav: { renovo: "Renovo", app: "Aplicativo", partner: "Parceria", language: "Idioma" },
   footer: {
     movement: "Movimento ultrarreligioso · Itabuna — Bahia — Brasil",
@@ -611,6 +706,7 @@ const pt: Dict = {
 
 const en: Dict = {
   legal: legalDocuments,
+  meta: metaEn,
   nav: { renovo: "Renovo", app: "App", partner: "Partnership", language: "Language" },
   footer: {
     movement: "Ultra-religious movement · Itabuna — Bahia — Brazil",
@@ -736,6 +832,7 @@ const en: Dict = {
 
 const ar: Dict = {
   legal: legalDocuments,
+  meta: metaAr,
   nav: { renovo: "رينوفو", app: "التطبيق", partner: "الشراكة", language: "اللغة" },
   footer: {
     movement: "حركة فائقة التديّن · إيتابونا — باهيا — البرازيل",
@@ -861,6 +958,7 @@ const ar: Dict = {
 
 const he: Dict = {
   legal: legalDocuments,
+  meta: metaHe,
   nav: { renovo: "רנובו", app: "האפליקציה", partner: "שותפות", language: "שפה" },
   footer: {
     movement: "תנועה דתית יתרה · איטבונה — באהיה — ברזיל",
@@ -987,6 +1085,17 @@ const he: Dict = {
 export const dictionaries: Record<Lang, Dict> = { pt, en, ar, he };
 
 const STORAGE_KEY = "adp-lang";
+
+// Language for route metadata (head()/SSR): falls back to Portuguese off the browser.
+export function currentLang(): Lang {
+  if (typeof window === "undefined") return "pt";
+  try {
+    const saved = window.localStorage.getItem(STORAGE_KEY) as Lang | null;
+    return saved && saved in dictionaries ? saved : "pt";
+  } catch {
+    return "pt";
+  }
+}
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: Dict }>({
   lang: "pt",
   setLang: () => {},
@@ -1016,3 +1125,38 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 }
 
 export const useI18n = () => useContext(Ctx);
+
+function setMetaTag(attr: "name" | "property", key: string, content: string) {
+  let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!tag) {
+    tag = document.createElement("meta");
+    tag.setAttribute(attr, key);
+    document.head.appendChild(tag);
+  }
+  tag.setAttribute("content", content);
+}
+
+// Applies the current language's browser-tab title and search summary.
+export function usePageMeta(page: PageKey) {
+  const { t } = useI18n();
+  const { title, description } = t.meta[page];
+
+  useEffect(() => {
+    const apply = () => {
+      document.title = title;
+      setMetaTag("property", "og:title", title);
+      if (description) {
+        setMetaTag("name", "description", description);
+        setMetaTag("property", "og:description", description);
+      }
+    };
+    apply();
+    // The router writes its own static title on navigation; re-assert afterwards.
+    const raf = requestAnimationFrame(apply);
+    const timer = window.setTimeout(apply, 150);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.clearTimeout(timer);
+    };
+  }, [title, description]);
+}
