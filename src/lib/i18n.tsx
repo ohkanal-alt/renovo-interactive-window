@@ -562,7 +562,7 @@ const pt: Dict = {
     intro:
       "Mas, para tê-lo, é necessário, primeiro, que as pessoas se tornem melhores. Para tanto, é preciso que todos atinjam seu potencial mental máximo e, também, ampliem sua percepção da realidade ao seu redor.\n\nPara que tudo isso seja possível, precisamos, ainda, de um tempo de vida maior por aqui.",
     h2: "A Ação do Paraíso divulga métodos surpreendentes, para que todos possam desenvolver sua Plenitude Holística.",
-    cta: "Difícil crer?!? Instale o Aplicativo em de seu dispositivo móvel ou desktop e VEJA!",
+    cta: "Difícil crer?!? Instale o Aplicativo em seu dispositivo móvel ou desktop e VEJA!",
     p1: "O conteúdo do App, esta dividido em quatro níveis; com avaliação gratuita nas mudanças de fase. Há uma taxa para obtenção do Aplicativo — voltada à manutenção da entidade e viabilidade da causa.",
     p2: "Lembrando que em caso de não se atingir um coeficiente mínimo nas avaliações para elevação de categoria, é possível solicitar novo teste (também gratuito), após novo período de espera semelhante ao de permanência do atual estágio.",
     p3: "Ou seja, submeter-se ao mesmo processo preparatório e avaliativo de ingresso [exigido aos nossos participantes] em nosso Movimento ultrarreligioso.",
