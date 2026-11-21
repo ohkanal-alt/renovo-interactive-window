@@ -582,7 +582,7 @@ const pt: Dict = {
     creator: "Você, criador de conteúdo, venha participar do:",
     program: "Programa Parceiro do Paraíso",
     programText:
-      "Onde proporcionará descontos e cashbacks para sua audiência, na obtenção de nosso App, e uma porcentagem para si [divulgador].",
+      "Onde proporcionará descontos para sua audiência, na obtenção de nosso App, e uma porcentagem para si [divulgador].",
     access: "Acesse aqui",
   },
   partner: {
