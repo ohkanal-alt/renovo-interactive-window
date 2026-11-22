@@ -96,7 +96,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [{ children: tabTitleScript() }],
+    scripts: [
+      {
+        children:
+          "(function(){var l=location,h=l.hostname;if(l.protocol==='http:'&&h!=='localhost'&&h!=='127.0.0.1'&&h!=='[::1]'&&!/\\.local$/.test(h)){l.replace('https://'+l.host+l.pathname+l.search+l.hash);}})();",
+      },
+      { children: tabTitleScript() },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
