@@ -91,7 +91,7 @@ function RenovoPage() {
                   height={1280}
                   className="aspect-[4/5] w-full object-cover"
                 />
-                <span className="flex min-h-14 items-center justify-center gap-2 whitespace-normal gilt-surface px-3 py-3 text-sm font-bold tracking-normal text-primary-foreground uppercase">
+                <span className="flex min-h-[2.8rem] items-center justify-center gap-2 whitespace-normal gilt-surface px-3 py-2 text-sm font-bold tracking-normal text-primary-foreground uppercase">
                   <BookOpen className="size-5 shrink-0" aria-hidden="true" />
                   {t.renovo.openBook}
                 </span>
