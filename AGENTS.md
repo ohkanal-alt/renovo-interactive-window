@@ -13,3 +13,4 @@
 - Legal document routes share PolicyPage and read the supplied original-language documents through each i18n dictionary; explicit article language/direction preserves the source legal text without unofficial translations.
 - Renovo stacks its two folio pages below the tablet breakpoint and uses touch-sized Button controls; mobile folio changes return to the book start so reading resumes at the new text.
 - Emphasized words in dictionary copy are written as *asterisks* and rendered through RichText from src/lib/i18n.tsx, so italics carry across every language instead of being hardcoded in components.
+- Browser-tab titles and search summaries come from the i18n dictionary's meta section for each page, applied with usePageMeta; the language is mirrored into the adp-lang cookie and a pre-paint script reads it so the chosen language shows on first load instead of flashing Portuguese.

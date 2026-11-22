@@ -1114,6 +1114,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     html.lang = lang === "pt" ? "pt-BR" : lang;
     html.dir = lang === "ar" || lang === "he" ? "rtl" : "ltr";
+    writeLangCookie(lang);
   }, [lang]);
 
   const setLang = (l: Lang) => {
@@ -1137,6 +1138,39 @@ function setMetaTag(attr: "name" | "property", key: string, content: string) {
 }
 
 // Applies the current language's browser-tab title and search summary.
+// Mirrors the language choice into a cookie so the server-rendered HTML can
+// carry the right tab title before React runs.
+export function writeLangCookie(lang: Lang) {
+  document.cookie = `${STORAGE_KEY}=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+const pageKeyByPath: Record<string, PageKey> = {
+  "/": "home",
+  "/aplicativo": "app",
+  "/parceria": "partner",
+  "/privacidade": "privacy",
+  "/lgpd": "lgpd",
+  "/cookies": "cookies",
+};
+
+// Pre-paint title script: sets the tab title from the cookie using the same
+// dictionary the pages use, so the language never flashes back to Portuguese.
+export function tabTitleScript(): string {
+  const map: Record<string, Record<string, string>> = {};
+  for (const lang of Object.keys(dictionaries) as Lang[]) {
+    const entry: Record<string, string> = {};
+    for (const [path, key] of Object.entries(pageKeyByPath)) {
+      entry[path] = dictionaries[lang].meta[key].title;
+    }
+    map[lang] = entry;
+  }
+  return (
+    `try{var m=${JSON.stringify(map)};` +
+    `var c=(document.cookie.match(/(?:^|; )${STORAGE_KEY}=(\\w+)/)||[])[1];` +
+    `var t=c&&m[c]&&m[c][location.pathname];if(t)document.title=t;}catch(e){}`
+  );
+}
+
 export function usePageMeta(page: PageKey) {
   const { t } = useI18n();
   const { title, description } = t.meta[page];
