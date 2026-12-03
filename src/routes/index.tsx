@@ -1,8 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, BookOpen } from "lucide-react";
+import { ChevronLeft, ChevronRight, BookOpen, X } from "lucide-react";
 
 import bookCover from "@/assets/book-cover.jpg";
 import parchment from "@/assets/parchment.jpg";
@@ -34,12 +34,14 @@ function RenovoPage() {
   const [closing, setClosing] = useState(false);
   const bookRef = useRef<HTMLDivElement>(null);
 
-  const turnPage = (nextPage: number) => {
-    setPage(nextPage);
-    if (window.matchMedia("(max-width: 767px)").matches) {
+  useEffect(() => {
+    if (opened && window.matchMedia("(max-width: 1023px)").matches) {
+      bookRef.current?.focus({ preventScroll: true });
       bookRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  };
+  }, [opened, page]);
+
+  const turnPage = (nextPage: number) => setPage(nextPage);
 
   const close = useCallback(() => {
     setClosing(true);
@@ -50,7 +52,7 @@ function RenovoPage() {
   if (!folio) return null;
 
   return (
-    <main className="relative overflow-hidden">
+    <main className="relative overflow-x-clip">
       <section className="mx-auto flex max-w-5xl flex-col items-center px-5 pt-8 pb-5 text-center sm:px-6 sm:pt-16 sm:pb-6">
         <p className="text-[0.66rem] tracking-[0.42em] text-muted-foreground uppercase">
           {t.renovo.eyebrow}
@@ -67,7 +69,8 @@ function RenovoPage() {
       <section className="mx-auto max-w-5xl px-3 pb-12 sm:px-4 sm:pb-24">
         <div
           ref={bookRef}
-          className="relative mx-auto scroll-mt-40 sm:scroll-mt-28"
+          tabIndex={-1}
+          className="relative mx-auto scroll-mt-44 outline-none sm:scroll-mt-28"
           style={{ perspective: "2200px" }}
           aria-live="polite"
         >
@@ -98,14 +101,14 @@ function RenovoPage() {
               </Button>
             ) : (
               <div
-                className="mx-auto grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-sm border border-primary/25 md:grid-cols-2"
+                className="mx-auto grid w-full max-w-4xl grid-cols-1 overflow-hidden rounded-sm border border-primary/25 lg:grid-cols-2"
                 style={{ boxShadow: "var(--shadow-relic)" }}
               >
                 {[folio.left, folio.right].map((column, ci) => (
                   <article
                     key={ci}
-                    className={`relative min-w-0 min-h-[22rem] px-6 pt-8 pb-14 text-start sm:min-h-[26rem] sm:px-12 sm:py-12 ${
-                      ci === 0 ? "border-b border-ink/20 md:border-b-0 md:border-e" : ""
+                    className={`relative min-w-0 px-5 pt-7 pb-14 text-start sm:px-8 sm:pt-9 sm:pb-16 lg:min-h-[26rem] lg:px-10 lg:py-12 ${
+                      ci === 0 ? "border-b border-ink/20 lg:border-b-0 lg:border-e" : ""
                     }`}
                     style={{
                       backgroundImage: `url(${parchment})`,
@@ -115,21 +118,21 @@ function RenovoPage() {
                   >
                     {ci === 0 && (
                       <header className="mb-6">
-                        <p className="text-[0.6rem] tracking-[0.4em] text-oxblood/70 uppercase">
+                        <p className="text-xs tracking-normal text-oxblood/70 uppercase">
                           {folio.chapter}
                         </p>
-                        <h2 className="mt-2 font-display text-3xl leading-tight text-ink sm:text-4xl">{folio.title}</h2>
+                        <h2 className="mt-2 font-display text-3xl leading-tight break-words tracking-normal text-ink sm:text-4xl">{folio.title}</h2>
                         <div className="mt-4 h-px w-20 bg-oxblood/40" />
                       </header>
                     )}
                     {column.map((paragraph, pi) => (
                       <p
                         key={pi}
-                        className={`mb-5 font-display text-xl leading-[1.75] break-words text-ink sm:text-[1.2rem] ${
+                        className={`mx-auto mb-5 max-w-prose whitespace-normal font-display text-xl leading-[1.65] [overflow-wrap:anywhere] text-ink sm:leading-[1.75] ${
                           ci === 0 && pi === 0 ? "drop-cap" : ""
                         }`}
                       >
-                        {paragraph}
+                        {paragraph.replace(/\u00a0/g, " ")}
                       </p>
                     ))}
                     <span className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[0.6rem] tracking-[0.3em] text-ink/45">
@@ -143,18 +146,29 @@ function RenovoPage() {
         </div>
 
         {opened && !closing && (
-          <div className="mx-auto mt-5 grid max-w-4xl grid-cols-2 items-center gap-3 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="sticky bottom-0 z-30 mx-auto mt-4 grid max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 border-t border-border bg-background px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:static lg:mt-8 lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0">
             <Button
               variant="outline"
               onClick={() => turnPage(Math.max(0, page - 1))}
               disabled={page === 0}
-              className="min-h-12 min-w-0 h-auto whitespace-normal rounded-sm px-3 py-3 text-xs leading-snug tracking-normal uppercase sm:justify-self-start"
+              className="h-auto min-h-12 min-w-0 whitespace-normal rounded-sm px-2 py-2 text-xs leading-snug tracking-normal uppercase lg:justify-self-start lg:px-3"
             >
               <ChevronLeft className="shrink-0 rtl:rotate-180" aria-hidden="true" />
               {t.renovo.prev}
             </Button>
 
-            <div className="order-last col-span-2 flex justify-center sm:order-none sm:col-span-1">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={close}
+              aria-label={t.renovo.closeAndGo}
+              title={t.renovo.closeAndGo}
+              className="size-12 shrink-0 rounded-sm lg:hidden"
+            >
+              <X aria-hidden="true" />
+            </Button>
+
+            <div className="order-last col-span-3 flex min-w-0 justify-center lg:order-none lg:col-span-1 lg:col-start-2 lg:row-start-1">
               {folios.map((f, i) => (
                 <Button
                   variant="ghost"
@@ -163,6 +177,7 @@ function RenovoPage() {
                   onClick={() => turnPage(i)}
                   aria-label={f.chapter}
                   aria-current={i === page ? "step" : undefined}
+                  title={f.chapter}
                   className="size-12 shrink-0 rounded-sm"
                 >
                   <span className={`h-1.5 w-7 rounded-full ${i === page ? "bg-primary" : "bg-border"}`} />
@@ -174,7 +189,7 @@ function RenovoPage() {
               <Button
                 variant="outline"
                 onClick={() => turnPage(page + 1)}
-                className="min-h-12 min-w-0 h-auto whitespace-normal rounded-sm px-3 py-3 text-xs leading-snug tracking-normal uppercase sm:justify-self-end"
+                className="h-auto min-h-12 min-w-0 whitespace-normal rounded-sm px-2 py-2 text-xs leading-snug tracking-normal uppercase lg:justify-self-end lg:px-3"
               >
                 {t.renovo.next}
                 <ChevronRight className="shrink-0 rtl:rotate-180" aria-hidden="true" />
@@ -182,7 +197,7 @@ function RenovoPage() {
             ) : (
               <Button
                 onClick={close}
-                className="min-h-12 min-w-0 h-auto whitespace-normal rounded-sm px-3 py-3 text-xs leading-snug tracking-normal uppercase sm:justify-self-end"
+                className="h-auto min-h-12 min-w-0 whitespace-normal rounded-sm px-2 py-2 text-xs leading-snug tracking-normal uppercase lg:justify-self-end lg:px-3"
               >
                 {t.renovo.close}
               </Button>
@@ -191,7 +206,7 @@ function RenovoPage() {
         )}
 
         {opened && !closing && page < folios.length - 1 && (
-          <p className="mt-3 text-center text-sm text-muted-foreground">
+          <p className="mt-3 hidden text-center text-sm text-muted-foreground lg:block">
             <Button variant="link" onClick={close} className="min-h-12 h-auto max-w-full whitespace-normal px-3 py-3 text-muted-foreground underline underline-offset-4 hover:text-primary">
               {t.renovo.closeAndGo}
             </Button>
