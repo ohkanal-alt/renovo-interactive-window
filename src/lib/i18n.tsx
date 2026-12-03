@@ -646,7 +646,7 @@ const pt: Dict = {
         ],
         right: [
           "Difícil crer?!? Feche este livro e VEJA.",
-          "A jornada continua no Aplicativo Ação do Paraíso — quatro níveis, avaliações gratuitas nas mudanças de fase.\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0Ação do Paraíso",
+          "A jornada continua no Aplicativo Ação do Paraíso — quatro níveis, avaliações gratuitas nas mudanças de fase.\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0Ação do Paraíso",
         ],
       },
     ],
