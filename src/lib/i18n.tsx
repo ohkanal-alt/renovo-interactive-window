@@ -622,7 +622,7 @@ const pt: Dict = {
         ],
         right: [
           "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar tecnicamente os dados obtidos para uma divulgação organizada.",
-          "E desenvolvi um aplicativo como forma prática e providencial de distribuição, visando ao alcance e à disponibilidade mundial.\u00a0\n\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 Ação do Paraíso",
+          "E desenvolvi um aplicativo como forma prática e providencial de distribuição, visando ao alcance e à disponibilidade mundial.\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0\u00a0",
         ],
       },
       {
