@@ -135,6 +135,11 @@ function RenovoPage() {
                         {paragraph.replace(/\u00a0/g, " ")}
                       </p>
                     ))}
+                    {ci === 1 && page === folios.length - 1 && (
+                      <p className="mt-8 mb-5 font-display text-xl leading-relaxed break-words text-end text-ink">
+                        {t.renovo.signature}
+                      </p>
+                    )}
                     <span className="absolute bottom-5 left-1/2 -translate-x-1/2 text-[0.6rem] tracking-[0.3em] text-ink/45">
                       {page * 2 + ci + 1}
                     </span>

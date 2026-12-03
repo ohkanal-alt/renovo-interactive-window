@@ -444,6 +444,7 @@ type Dict = {
     next: string;
     close: string;
     closeAndGo: string;
+    signature: string;
     folios: Folio[];
   };
   app: {
@@ -600,6 +601,7 @@ const pt: Dict = {
     next: "Próximo fólio",
     close: "Fechar o livro",
     closeAndGo: "Fechar o livro e ir ao Aplicativo",
+    signature: "Ação do Paraíso",
     folios: [
       {
         chapter: "Fólio I",
@@ -622,7 +624,7 @@ const pt: Dict = {
         ],
         right: [
           "Também fundei uma organização religiosa (Movimento Holístico), visando sistematizar tecnicamente os dados obtidos para uma divulgação organizada.",
-          "E desenvolvi um aplicativo como forma prática e providencial de distribuição, visando ao alcance e à disponibilidade mundial.\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0\u00a0",
+          "E desenvolvi um aplicativo como forma prática e providencial de distribuição, visando ao alcance e à disponibilidade mundial.",
         ],
       },
       {
@@ -646,7 +648,7 @@ const pt: Dict = {
         ],
         right: [
           "Difícil crer?!? Feche este livro e VEJA.",
-          "A jornada continua no Aplicativo Ação do Paraíso — quatro níveis, avaliações gratuitas nas mudanças de fase.\u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0Ação do Paraíso",
+          "A jornada continua no Aplicativo Ação do Paraíso — quatro níveis, avaliações gratuitas nas mudanças de fase.",
         ],
       },
     ],
@@ -726,6 +728,7 @@ const en: Dict = {
     next: "Next folio",
     close: "Close the book",
     closeAndGo: "Close the book and go to the App",
+    signature: "Paradise Action",
     folios: [
       {
         chapter: "Folio I",
@@ -748,14 +751,14 @@ const en: Dict = {
         ],
         right: [
           "I also founded a religious organization (Holistic Movement) to technically systematize the data obtained for organized dissemination.",
-          "And I developed an app, as a practical and providential means of distribution, for worldwide reach and availability: Ação do Paraíso.",
+          "And I developed an app, as a practical and providential means of distribution, for worldwide reach and availability.",
         ],
       },
       {
         chapter: "Folio III",
         title: "Holistic Fullness",
         left: [
-          "Ação do Paraíso shares surprising methods so that everyone can develop their Holistic Fullness.",
+          "Paradise Action shares surprising methods so that everyone can develop their Holistic Fullness.",
           "The secret was in all the Sacred Writings — and it was gathered by cross-referencing their information.",
         ],
         right: [
@@ -772,7 +775,7 @@ const en: Dict = {
         ],
         right: [
           "Hard to believe?!? Close this book and SEE.",
-          "The journey continues in the Ação do Paraíso App — four levels, free assessments at each phase change.",
+          "The journey continues in the Paradise Action App — four levels, free assessments at each phase change.",
         ],
       },
     ],
@@ -852,6 +855,7 @@ const ar: Dict = {
     next: "الصفحة التالية",
     close: "أغلق الكتاب",
     closeAndGo: "أغلق الكتاب وانتقل إلى التطبيق",
+    signature: "عمل الفردوس",
     folios: [
       {
         chapter: "الورقة الأولى",
@@ -874,14 +878,14 @@ const ar: Dict = {
         ],
         right: [
           "كما أسّست منظمة دينية (الحركة الشمولية) بهدف تنظيم البيانات المحصّلة تقنيًا لنشرها بشكل منظّم.",
-          "وطوّرت تطبيقًا كوسيلة عملية وموفّقة للتوزيع، ليصل ويتاح للعالم أجمع: Ação do Paraíso.",
+          "وطوّرت تطبيقًا كوسيلة عملية وموفّقة للتوزيع، ليصل ويتاح للعالم أجمع.",
         ],
       },
       {
         chapter: "الورقة الثالثة",
         title: "الكمال الشمولي",
         left: [
-          "تنشر Ação do Paraíso أساليب مدهشة، كي يتمكّن الجميع من تنمية كمالهم الشمولي.",
+          "ينشر عمل الفردوس أساليب مدهشة، كي يتمكّن الجميع من تنمية كمالهم الشمولي.",
           "كان السرّ في جميع الكتب المقدّسة — وقد جُمع من خلال مقاطعة معلوماتها.",
         ],
         right: [
@@ -898,7 +902,7 @@ const ar: Dict = {
         ],
         right: [
           "يصعب تصديق ذلك؟!؟ أغلق هذا الكتاب وانظر.",
-          "تستمر الرحلة في تطبيق Ação do Paraíso — أربعة مستويات وتقييمات مجانية عند كل انتقال بين المراحل.",
+          "تستمر الرحلة في تطبيق عمل الفردوس — أربعة مستويات وتقييمات مجانية عند كل انتقال بين المراحل.",
         ],
       },
     ],
@@ -978,6 +982,7 @@ const he: Dict = {
     next: "הדף הבא",
     close: "סגור את הספר",
     closeAndGo: "סגור את הספר ועבור לאפליקציה",
+    signature: "פעולת גן העדן",
     folios: [
       {
         chapter: "דף א׳",
@@ -1000,14 +1005,14 @@ const he: Dict = {
         ],
         right: [
           "כמו כן ייסדתי ארגון דתי (התנועה ההוליסטית) כדי לארגן באופן טכני את הנתונים לשם הפצה מסודרת.",
-          "ופיתחתי אפליקציה, כאמצעי הפצה מעשי ומבורך, לזמינות ולהגעה עולמית: Ação do Paraíso.",
+          "ופיתחתי אפליקציה, כאמצעי הפצה מעשי ומבורך, לזמינות ולהגעה עולמית.",
         ],
       },
       {
         chapter: "דף ג׳",
         title: "השלמות ההוליסטית",
         left: [
-          "Ação do Paraíso מפיצה שיטות מפתיעות, כדי שכולם יוכלו לפתח את השלמות ההוליסטית שלהם.",
+          "פעולת גן העדן מפיצה שיטות מפתיעות, כדי שכולם יוכלו לפתח את השלמות ההוליסטית שלהם.",
           "הסוד היה בכל כתבי הקודש — והוא נאסף באמצעות הצלבת המידע שבהם.",
         ],
         right: [
@@ -1024,7 +1029,7 @@ const he: Dict = {
         ],
         right: [
           "קשה להאמין?!? סגרו את הספר הזה וראו.",
-          "המסע נמשך באפליקציית Ação do Paraíso — ארבע רמות, הערכות חינם בכל מעבר שלב.",
+          "המסע נמשך באפליקציית פעולת גן העדן — ארבע רמות, הערכות חינם בכל מעבר שלב.",
         ],
       },
     ],
