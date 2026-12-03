@@ -607,7 +607,7 @@ const pt: Dict = {
         chapter: "Fólio I",
         title: "A Origem",
         left: [
-          "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA [se bem me lembro, a Axioma], realizou estudos investigativos.",
+          "Há algum tempo, assisti a um vídeo sobre um grupo de pesquisadores que, utilizando-se de uma IA (se bem me lembro, a Axioma), realizou estudos investigativos.",
           "O objetivo era descobrir códigos [padrões] ocultos em pergaminhos ou livros antigos (Torá/Evangelhos).",
         ],
         right: [
