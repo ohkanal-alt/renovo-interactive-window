@@ -191,3 +191,62 @@
   -webkit-text-stroke: 0.6px oklch(0.58 0.1 78 / 0.95);
   paint-order: stroke fill;
 }
+
+/* Soft gold bloom played when a gilt button is activated. */
+@keyframes giltFlash {
+  0% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 0 oklch(0.78 0.13 82 / 0);
+  }
+  35% {
+    filter: brightness(1.32);
+    box-shadow: 0 0 26px 4px oklch(0.88 0.07 88 / 0.55);
+  }
+  100% {
+    filter: brightness(1);
+    box-shadow: 0 0 0 0 oklch(0.78 0.13 82 / 0);
+  }
+}
+
+@keyframes giltBloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+@utility gilt-flash {
+  position: relative;
+  animation: giltFlash 700ms ease-out forwards;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      oklch(0.92 0.08 88 / 0.85),
+      oklch(0.78 0.13 82 / 0.35) 55%,
+      transparent 100%
+    );
+    animation: giltBloom 700ms ease-out forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 1ms;
+
+    &::after {
+      animation-duration: 1ms;
+    }
+  }
+}

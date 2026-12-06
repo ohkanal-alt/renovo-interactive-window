@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { dictionaries, currentLang, useI18n, usePageMeta, RichText } from "@/lib/i18n";
 
@@ -17,6 +19,36 @@ export const Route = createFileRoute("/parceria")({
   },
   component: ParceriaPage,
 });
+
+const PARTNER_URL = "https://acaoparaiso.org/area-do-parceiro";
+const FLASH_MS = 700;
+
+function PartnerSeeButton({ label }: { label: string }) {
+  const [flashing, setFlashing] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    if (flashing) return;
+    setFlashing(true);
+    timer.current = window.setTimeout(() => window.location.assign(PARTNER_URL), FLASH_MS);
+  };
+
+  return (
+    <a
+      href={PARTNER_URL}
+      aria-label={label}
+      onClick={handleClick}
+      className={`gilt-surface mt-6 inline-block rounded-sm px-12 py-3 font-display text-lg uppercase tracking-[0.3em] text-[var(--primary-foreground)] shadow-relic transition-transform hover:scale-105 ${
+        flashing ? "gilt-flash pointer-events-none" : ""
+      }`}
+    >
+      {label}
+    </a>
+  );
+}
 
 function ParceriaPage() {
   const { t } = useI18n();
@@ -54,13 +86,7 @@ function ParceriaPage() {
         <p className="mt-3 text-sm text-muted-foreground">
           <RichText text={p.easier} />
         </p>
-        <a
-          href="https://acaoparaiso.org/area-do-parceiro"
-          aria-label={p.see}
-          className="gilt-surface mt-6 inline-block rounded-sm px-12 py-3 font-display text-lg uppercase tracking-[0.3em] text-[var(--primary-foreground)] shadow-relic transition-transform hover:scale-105"
-        >
-          {p.see}
-        </a>
+        <PartnerSeeButton label={p.see} />
         <p className="mt-6 text-sm text-muted-foreground">{p.team}</p>
       </div>
     </main>
