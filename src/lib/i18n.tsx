@@ -702,7 +702,7 @@ const pt: Dict = {
     dontWait: "Não perca tempo!",
     easier: "Melhorar o mundo será mais fácil do que você *pensa*:",
     see: "Veja",
-    team: "Faça parte desse time e juntos vamos mandar brasa!",
+    team: "Faça parte deste time e juntos vamos mandar brasa!",
   },
 };
 
