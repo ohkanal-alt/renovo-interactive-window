@@ -55,7 +55,7 @@ function ParceriaPage() {
           <RichText text={p.easier} />
         </p>
         <a
-          href="#"
+          href="https://acaoparaiso.org/area-do-parceiro"
           aria-label={p.see}
           className="gilt-surface mt-6 inline-block rounded-sm px-12 py-3 font-display text-lg uppercase tracking-[0.3em] text-[var(--primary-foreground)] shadow-relic transition-transform hover:scale-105"
         >
