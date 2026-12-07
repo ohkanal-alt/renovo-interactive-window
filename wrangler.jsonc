@@ -1,0 +1,26 @@
+{
+  // Cloudflare Workers deployment for the GitHub-synced copy of this repository.
+  //
+  // `npm run build` writes the deployable app into dist/:
+  //   dist/server/index.mjs  -> the Worker (SSR + server functions)
+  //   dist/client            -> static files served by the same Worker
+  //
+  // Deploy locally with:  npx wrangler deploy
+  // From Cloudflare's Git integration, the build command is `npm run build`
+  // and the deploy command is `npx wrangler deploy`.
+  //
+  // Secrets (if any are added later) live in `.dev.vars` locally and in the
+  // Worker's environment variables on Cloudflare — never in this file.
+  "name": "acao-do-paraiso",
+  "main": "dist/server/index.mjs",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "dist/client"
+  },
+  // The build already produces the final Worker modules, so wrangler must not
+  // re-bundle them.
+  "no_bundle": true,
+  "rules": [{ "type": "ESModule", "globs": ["**/*.mjs", "**/*.js"] }]
+}

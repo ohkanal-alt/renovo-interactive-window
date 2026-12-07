@@ -12,4 +12,14 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Pin the deploy layout so a build run outside Lovable (e.g. Cloudflare's own
+  // build from the GitHub-synced repository) emits the same paths this project's
+  // wrangler.jsonc points at: dist/server/index.mjs + dist/client.
+  nitro: {
+    output: {
+      dir: "dist",
+      serverDir: "dist/server",
+      publicDir: "dist/client",
+    },
+  },
 });

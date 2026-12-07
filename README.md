@@ -22,3 +22,9 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## Publicar no Cloudflare Workers
+
+Este repositório já vem pronto para o Cloudflare Workers Builds: `wrangler.jsonc`
+descreve o Worker e `npm run build` gera `dist/server/index.mjs` + `dist/client`.
+Passos no painel do Cloudflare em [DEPLOY-CLOUDFLARE.md](./DEPLOY-CLOUDFLARE.md).
