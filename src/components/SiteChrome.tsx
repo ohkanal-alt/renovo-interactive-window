@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
 import { languages, useI18n } from "@/lib/i18n";
-import logoGold from "@/assets/logo-gold.png.asset.json";
 
+const LOGO_URL = "/logo-acao-do-paraiso.png";
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
@@ -16,7 +16,7 @@ export function SiteHeader() {
       <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 px-4 py-3 sm:flex sm:justify-between sm:gap-6 sm:px-6 sm:py-4">
         <Link to="/" className="group col-span-2 flex min-w-0 items-center justify-center gap-3 sm:justify-start">
           <img
-            src={logoGold.url}
+            src={LOGO_URL}
             alt="Logo Ação do Paraíso"
             width={36}
             height={36}
@@ -72,7 +72,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-5xl px-6 text-center">
         <div className="rule-gold mx-auto mb-6 w-24" />
         <img
-          src={logoGold.url}
+          src={LOGO_URL}
           alt="Logo Ação do Paraíso"
           width={56}
           height={56}

@@ -1,0 +1,27 @@
+{
+  "name": "Ação do Paraíso | Site",
+  "short_name": "Ação do Paraíso",
+  "description": "Métodos para o desenvolvimento da Plenitude Holística e o conhecimento avançado do Plano Divino.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "display": "standalone",
+  "background_color": "#211d18",
+  "theme_color": "#d9a63c",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

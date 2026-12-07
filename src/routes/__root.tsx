@@ -88,6 +88,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Ação do Paraíso — métodos para o desenvolvimento da Plenitude Holística e o conhecimento avançado do Plano Divino.",
       },
       { name: "author", content: "Ação do Paraíso" },
+      { name: "theme-color", content: "#d9a63c" },
+      { name: "apple-mobile-web-app-title", content: "Ação do Paraíso | Site" },
       { property: "og:title", content: "Ação do Paraíso" },
       {
         property: "og:description",
@@ -111,7 +113,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Karla:wght@300;400;600&display=swap",
       },
-      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "icon", href: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png", sizes: "180x180" },
+      { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   }),
 
