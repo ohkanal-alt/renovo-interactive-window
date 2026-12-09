@@ -1,5 +1,8 @@
+import { useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
+import clickSound from "@/assets/som-de-clique.mp3.asset.json";
 import dawn from "@/assets/dawn.jpg";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 
@@ -19,6 +22,43 @@ export const Route = createFileRoute("/aplicativo")({
   },
   component: AplicativoPage,
 });
+
+const STORE_URL = "https://app-web.store/";
+const SOUND_MS = 300;
+
+function StoreSeeLink({ label }: { label: string }) {
+  const [going, setGoing] = useState(false);
+  const audio = useRef<HTMLAudioElement | undefined>(undefined);
+  const timer = useRef<number | undefined>(undefined);
+
+  useEffect(
+    () => () => {
+      window.clearTimeout(timer.current);
+      audio.current?.pause();
+    },
+    [],
+  );
+
+  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    if (going) return;
+    setGoing(true);
+    if (!audio.current) audio.current = new Audio(clickSound.url);
+    audio.current.currentTime = 0;
+    audio.current.play().catch(() => {});
+    timer.current = window.setTimeout(() => window.location.assign(STORE_URL), SOUND_MS);
+  };
+
+  return (
+    <a
+      href={STORE_URL}
+      onClick={handleClick}
+      className="text-primary underline underline-offset-4 hover:text-foreground"
+    >
+      {label}
+    </a>
+  );
+}
 
 function AplicativoPage() {
   const { t } = useI18n();
@@ -80,9 +120,7 @@ function AplicativoPage() {
           <p className="mt-4 font-display text-2xl text-foreground">{a.langsList}</p>
           <p className="mt-2 text-xs tracking-widest text-muted-foreground">
             {a.multi}{" "}
-            <a href="http://www.app-web.store/" className="text-primary underline underline-offset-4 hover:text-foreground">
-              {a.multiSee}
-            </a>
+            <StoreSeeLink label={a.multiSee} />
           </p>
         </div>
 
