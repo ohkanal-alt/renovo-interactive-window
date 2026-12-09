@@ -9,12 +9,12 @@ let audio: HTMLAudioElement | undefined;
  * Safe to call from a click handler only: browsers block audio outside a gesture.
  */
 export function playClickSound() {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined") return Promise.resolve();
   if (!audio) {
     audio = new Audio(CLICK_SOUND_URL);
     audio.preload = "auto";
   }
   audio.volume = 1;
   audio.currentTime = 0;
-  audio.play().catch(() => {});
+  return audio.play().catch(() => {});
 }

@@ -24,20 +24,29 @@ export const Route = createFileRoute("/aplicativo")({
 });
 
 const STORE_URL = "https://app-web.store/";
-const SOUND_MS = 300;
+const SOUND_MS = 700;
 
 function StoreSeeLink({ label }: { label: string }) {
   const [going, setGoing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const unmounted = useRef(false);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    unmounted.current = false;
+    return () => {
+      unmounted.current = true;
+      window.clearTimeout(timer.current);
+    };
+  }, []);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     if (going) return;
     setGoing(true);
-    playClickSound();
-    timer.current = window.setTimeout(() => window.location.assign(STORE_URL), SOUND_MS);
+    void playClickSound().then(() => {
+      if (unmounted.current) return;
+      timer.current = window.setTimeout(() => window.location.assign(STORE_URL), SOUND_MS);
+    });
   };
 
   return (
