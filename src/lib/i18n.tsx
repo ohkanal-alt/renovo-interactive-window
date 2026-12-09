@@ -298,23 +298,23 @@ const legalDocuments: Record<PolicyKey, PolicyDocument> = {
       },
       {
         "kind": "paragraph",
-        "text": "V.    Portabilidade dos dados para outra instituição: o Titular de Dados Pessoais poderá requerer, de forma expressa (escrita), a portabilidade de seus dados pessoais para outra instituição religiosa, todavia a AEP se reserva ao direito de manter sob sigilo, informações que sejam consideradas como segredo institucional. O requerimento deverá ser encaminhado para o e-mail: ecumenica@mail.com. O encarregado de dados (DPO) analisará a adequação e viabilidade para atendimento da solicitação."
+        "text": "V.    Portabilidade dos dados para outra instituição: o Titular de Dados Pessoais poderá requerer, de forma expressa (escrita), a portabilidade de seus dados pessoais para outra instituição religiosa, todavia a AEP se reserva ao direito de manter sob sigilo, informações que sejam consideradas como segredo institucional. O requerimento deverá ser encaminhado para o e-mail: acaodoparaiso@mail.com. O encarregado de dados (DPO) analisará a adequação e viabilidade para atendimento da solicitação."
       },
       {
         "kind": "paragraph",
-        "text": "VI.    Eliminação dos dados pessoais tratados com o consentimento do titular, exceto nas hipóteses previstas no artigo 16 da LGPD, que determina que a AEP deverá manter dados pessoais para o cumprimento de obrigação legal ou os dados anonimizados, não podendo ser acessados por terceiros. O requerimento para eliminação dos dados pessoais deverá ser encaminhado para o e-mail: ecumenica@mail.com. Após a verificação da correta identificação do requerente, se ele é de fato o Titular dos Dados Pessoais, objeto do requerimento, serão tomadas as medidas cabíveis, para atendimento ao requerimento."
+        "text": "VI.    Eliminação dos dados pessoais tratados com o consentimento do titular, exceto nas hipóteses previstas no artigo 16 da LGPD, que determina que a AEP deverá manter dados pessoais para o cumprimento de obrigação legal ou os dados anonimizados, não podendo ser acessados por terceiros. O requerimento para eliminação dos dados pessoais deverá ser encaminhado para o e-mail: acaodoparaiso@mail.com. Após a verificação da correta identificação do requerente, se ele é de fato o Titular dos Dados Pessoais, objeto do requerimento, serão tomadas as medidas cabíveis, para atendimento ao requerimento."
       },
       {
         "kind": "paragraph",
-        "text": "VII.    Informação das entidades públicas ou privadas com as quais a AEP realizou uso compartilhado de dados: cabe ressaltar que a AEP somente poderá compartilhar dados pessoais, por força do artigo 7º, inciso II, para o cumprimento de obrigação legal ou regulatória, mas caso o Titular de Dados Pessoais assim o requeira deverá encaminhar e-mail para: ecumenica@mail.com."
+        "text": "VII.    Informação das entidades públicas ou privadas com as quais a AEP realizou uso compartilhado de dados: cabe ressaltar que a AEP somente poderá compartilhar dados pessoais, por força do artigo 7º, inciso II, para o cumprimento de obrigação legal ou regulatória, mas caso o Titular de Dados Pessoais assim o requeira deverá encaminhar e-mail para: acaodoparaiso@mail.com."
       },
       {
         "kind": "paragraph",
-        "text": "VIII.    Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa. Em havendo este interesse, o Titular de Dados Pessoais deverá encaminhar e-mail para: ecumenica@mail.com."
+        "text": "VIII.    Informação sobre a possibilidade de não fornecer consentimento e sobre as consequências da negativa. Em havendo este interesse, o Titular de Dados Pessoais deverá encaminhar e-mail para: acaodoparaiso@mail.com."
       },
       {
         "kind": "paragraph",
-        "text": "IX.    Revogação do consentimento: O Titular de Dados Pessoais poderá, a qualquer tempo, revogar seu consentimento para o tratamento de seus dados pessoais, porém a revogação tem efeito, a partir do requerimento de revogação, não tendo a obrigação por parte da AEP de eliminar dados pessoais que se tornaram públicos, como no caso de relato de experiência de fé, divulgação de imagem previamente autorizada pelo Titular de Dados Pessoais. A solicitação para revogação do consentimento deverá ser encaminhada para o e-mail: ecumenica@mail.com."
+        "text": "IX.    Revogação do consentimento: O Titular de Dados Pessoais poderá, a qualquer tempo, revogar seu consentimento para o tratamento de seus dados pessoais, porém a revogação tem efeito, a partir do requerimento de revogação, não tendo a obrigação por parte da AEP de eliminar dados pessoais que se tornaram públicos, como no caso de relato de experiência de fé, divulgação de imagem previamente autorizada pelo Titular de Dados Pessoais. A solicitação para revogação do consentimento deverá ser encaminhada para o e-mail: acaodoparaiso@mail.com."
       },
       {
         "kind": "paragraph",
@@ -397,7 +397,7 @@ const legalDocuments: Record<PolicyKey, PolicyDocument> = {
       },
       {
         "kind": "paragraph",
-        "text": "Igualmente a AEP mantém sistemática de back ups periódicos, para que os dados pessoais e informações tratados sejam preservados quanto à qualidade, confiabilidade, integridade e disponibilidade."
+        "text": "Igualmente a AEP mantém sistemática de backups periódicos, para que os dados pessoais e informações tratados sejam preservados quanto à qualidade, confiabilidade, integridade e disponibilidade."
       },
       {
         "kind": "heading",
@@ -409,7 +409,7 @@ const legalDocuments: Record<PolicyKey, PolicyDocument> = {
       },
       {
         "kind": "paragraph",
-        "text": "Caso haja qualquer dúvida, com relação ao tratamento, o Titular de Dados Pessoais pode entrar em contato com a AEP para que sua dúvida seja dirimida. Para tanto, orientamos que seja enviada mensagem para o endereço eletrônico: ecumenica@mail.com."
+        "text": "Caso haja qualquer dúvida, com relação ao tratamento, o Titular de Dados Pessoais pode entrar em contato com a AEP para que sua dúvida seja dirimida. Para tanto, orientamos que seja enviada mensagem para o endereço eletrônico: acaodoparaiso@mail.com."
       },
       {
         "kind": "paragraph",
