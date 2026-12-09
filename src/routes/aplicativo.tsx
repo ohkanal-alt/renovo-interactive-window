@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import clickSound from "@/assets/som-de-clique.mp3.asset.json";
 import dawn from "@/assets/dawn.jpg";
+import { playClickSound } from "@/lib/click-sound";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 
 export const Route = createFileRoute("/aplicativo")({
@@ -28,24 +28,15 @@ const SOUND_MS = 300;
 
 function StoreSeeLink({ label }: { label: string }) {
   const [going, setGoing] = useState(false);
-  const audio = useRef<HTMLAudioElement | undefined>(undefined);
   const timer = useRef<number | undefined>(undefined);
 
-  useEffect(
-    () => () => {
-      window.clearTimeout(timer.current);
-      audio.current?.pause();
-    },
-    [],
-  );
+  useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     if (going) return;
     setGoing(true);
-    if (!audio.current) audio.current = new Audio(clickSound.url);
-    audio.current.currentTime = 0;
-    audio.current.play().catch(() => {});
+    playClickSound();
     timer.current = window.setTimeout(() => window.location.assign(STORE_URL), SOUND_MS);
   };
 

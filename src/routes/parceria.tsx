@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { dictionaries, currentLang, useI18n, usePageMeta, RichText } from "@/lib/i18n";
+import { playClickSound } from "@/lib/click-sound";
 
 export const Route = createFileRoute("/parceria")({
   head: () => {
@@ -33,6 +34,7 @@ function PartnerSeeButton({ label }: { label: string }) {
     event.preventDefault();
     if (flashing) return;
     setFlashing(true);
+    playClickSound();
     timer.current = window.setTimeout(() => window.location.assign(PARTNER_URL), FLASH_MS);
   };
 
