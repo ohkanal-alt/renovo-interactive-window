@@ -1,4 +1,6 @@
-import clickSound from "@/assets/som-de-clique.mp3.asset.json";
+// The click sound is served from public/ so it travels with the site itself:
+// it works in the preview, on the published site and in the Cloudflare Worker build.
+const CLICK_SOUND_URL = "/som-de-clique.mp3";
 
 let audio: HTMLAudioElement | undefined;
 
@@ -8,7 +10,11 @@ let audio: HTMLAudioElement | undefined;
  */
 export function playClickSound() {
   if (typeof window === "undefined") return;
-  if (!audio) audio = new Audio(clickSound.url);
+  if (!audio) {
+    audio = new Audio(CLICK_SOUND_URL);
+    audio.preload = "auto";
+  }
+  audio.volume = 1;
   audio.currentTime = 0;
   audio.play().catch(() => {});
 }

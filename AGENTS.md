@@ -15,4 +15,4 @@
 - Renovo renders its localized signature as a separate, end-aligned paragraph on the final folio only; layout spacing must not be encoded as whitespace in dictionary copy.
 - Emphasized words in dictionary copy are written as *asterisks* and rendered through RichText from src/lib/i18n.tsx, so italics carry across every language instead of being hardcoded in components.
 - Browser-tab titles and search summaries come from the i18n dictionary's meta section for each page, applied with usePageMeta; the language is mirrored into the adp-lang cookie and a pre-paint script reads it so the chosen language shows on first load instead of flashing Portuguese.
-- Links that open an external site play the shared click sound through playClickSound from src/lib/click-sound.ts; keep that audio in the module instead of duplicating it per page.
+- Links that open an external site play the shared click sound through playClickSound from src/lib/click-sound.ts; keep that audio in the module (served from public/, not a CDN pointer, so the Worker build has it) instead of duplicating it per page.
