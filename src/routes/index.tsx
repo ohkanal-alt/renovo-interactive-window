@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, BookOpen, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ChevronDown, BookOpen, X } from "lucide-react";
 
 import bookCover from "@/assets/book-cover.jpg";
 import parchment from "@/assets/parchment.jpg";
@@ -39,6 +39,24 @@ function RenovoPage() {
       bookRef.current?.focus({ preventScroll: true });
       bookRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
+  }, [opened, page]);
+
+  const [moreBelow, setMoreBelow] = useState(false);
+
+  useEffect(() => {
+    if (!opened) return;
+    const check = () => {
+      const el = bookRef.current;
+      if (!el || !window.matchMedia("(max-width: 1023px)").matches) return setMoreBelow(false);
+      setMoreBelow(el.getBoundingClientRect().bottom > window.innerHeight - 40);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    };
   }, [opened, page]);
 
   const turnPage = (nextPage: number) => setPage(nextPage);
@@ -150,6 +168,21 @@ function RenovoPage() {
           </div>
         </div>
 
+        {opened && !closing && (
+          <div className="sticky bottom-0 z-30 lg:hidden h-0">
+            {moreBelow && (
+              <button
+                type="button"
+                onClick={() => window.scrollBy({ top: window.innerHeight * 0.6, behavior: "smooth" })}
+                aria-label={t.renovo.scrollMore}
+                className="absolute bottom-36 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full gilt-surface px-4 py-2 text-xs font-bold text-primary-foreground uppercase shadow-lg animate-bounce motion-reduce:animate-none"
+              >
+                {t.renovo.scrollMore}
+                <ChevronDown className="size-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        )}
         {opened && !closing && (
           <div className="sticky bottom-0 z-30 mx-auto mt-4 grid max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 border-t border-border bg-background px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:static lg:mt-8 lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0">
             <Button

@@ -444,6 +444,7 @@ type Dict = {
     next: string;
     close: string;
     closeAndGo: string;
+    scrollMore: string;
     signature: string;
     folios: Folio[];
   };
@@ -601,6 +602,7 @@ const pt: Dict = {
     next: "Próximo fólio",
     close: "Fechar o livro",
     closeAndGo: "Fechar o livro e ir ao Aplicativo",
+    scrollMore: "Continue a leitura abaixo",
     signature: "Ação do Paraíso",
     folios: [
       {
@@ -728,6 +730,7 @@ const en: Dict = {
     next: "Next folio",
     close: "Close the book",
     closeAndGo: "Close the book and go to the App",
+    scrollMore: "Continue reading below",
     signature: "Paradise Action",
     folios: [
       {
@@ -855,6 +858,7 @@ const ar: Dict = {
     next: "الصفحة التالية",
     close: "أغلق الكتاب",
     closeAndGo: "أغلق الكتاب وانتقل إلى التطبيق",
+    scrollMore: "تابع القراءة في الأسفل",
     signature: "عمل الفردوس",
     folios: [
       {
@@ -982,6 +986,7 @@ const he: Dict = {
     next: "הדף הבא",
     close: "סגור את הספר",
     closeAndGo: "סגור את הספר ועבור לאפליקציה",
+    scrollMore: "המשך לקרוא למטה",
     signature: "פעולת גן העדן",
     folios: [
       {
