@@ -175,10 +175,10 @@ function RenovoPage() {
                 type="button"
                 onClick={() => window.scrollBy({ top: window.innerHeight * 0.6, behavior: "smooth" })}
                 aria-label={t.renovo.scrollMore}
-                className="absolute bottom-36 left-1/2 flex -translate-x-1/2 items-center gap-1 whitespace-nowrap rounded-full gilt-surface px-4 py-2 text-xs font-bold text-primary-foreground uppercase shadow-lg animate-bounce motion-reduce:animate-none"
+                className="absolute bottom-36 left-1/2 flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full gilt-surface px-2 py-1 text-[0.6rem] font-bold text-primary-foreground uppercase shadow-lg animate-bounce motion-reduce:animate-none"
               >
                 {t.renovo.scrollMore}
-                <ChevronDown className="size-4" aria-hidden="true" />
+                <ChevronDown className="size-3" aria-hidden="true" />
               </button>
             )}
           </div>
