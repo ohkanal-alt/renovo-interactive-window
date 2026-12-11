@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, ChevronDown, BookOpen, X } from "lucide-react";
@@ -33,13 +33,24 @@ function RenovoPage() {
   const [page, setPage] = useState(0);
   const [closing, setClosing] = useState(false);
   const bookRef = useRef<HTMLDivElement>(null);
+  const [side, setSide] = useState(0);
+  const [small, setSmall] = useState(false);
+  const touchX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 1023px)");
+    const on = () => setSmall(mql.matches);
+    on();
+    mql.addEventListener("change", on);
+    return () => mql.removeEventListener("change", on);
+  }, []);
 
   useEffect(() => {
     if (opened && window.matchMedia("(max-width: 1023px)").matches) {
       bookRef.current?.focus({ preventScroll: true });
       bookRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }, [opened, page]);
+  }, [opened, page, side]);
 
   const [moreBelow, setMoreBelow] = useState(false);
 
@@ -57,9 +68,38 @@ function RenovoPage() {
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
-  }, [opened, page]);
+  }, [opened, page, side]);
 
-  const turnPage = (nextPage: number) => setPage(nextPage);
+  const turnPage = (nextPage: number) => {
+    setPage(nextPage);
+    setSide(0);
+  };
+  const isFirst = page === 0 && (!small || side === 0);
+  const isLast = page === folios.length - 1 && (!small || side === 1);
+  const goPrev = () => {
+    if (isFirst) return;
+    if (small && side === 1) return setSide(0);
+    setPage(page - 1);
+    setSide(small ? 1 : 0);
+  };
+  const goNext = () => {
+    if (isLast) return;
+    if (small && side === 0) return setSide(1);
+    setPage(page + 1);
+    setSide(0);
+  };
+  const onTouchStart = (e: TouchEvent) => {
+    touchX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touchX.current;
+    touchX.current = null;
+    const end = e.changedTouches[0]?.clientX;
+    if (start == null || end == null || Math.abs(end - start) < 50) return;
+    const forward = (end < start) !== (document.documentElement.dir === "rtl");
+    if (forward) goNext();
+    else goPrev();
+  };
 
   const close = useCallback(() => {
     setClosing(true);
@@ -91,6 +131,8 @@ function RenovoPage() {
           className="relative mx-auto scroll-mt-44 outline-none sm:scroll-mt-28"
           style={{ perspective: "2200px" }}
           aria-live="polite"
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
         >
           <div
             className={`relative mx-auto transition-[transform,opacity] duration-[900ms] ease-in-out motion-reduce:transition-none preserve-3d ${
@@ -124,8 +166,8 @@ function RenovoPage() {
               >
                 {[folio.left, folio.right].map((column, ci) => (
                   <article
-                    key={ci}
-                    className={`relative min-w-0 px-5 pt-7 pb-14 text-start sm:px-8 sm:pt-9 sm:pb-16 lg:min-h-[26rem] lg:px-10 lg:py-12 ${
+                    key={`${page}-${ci}`}
+                    className={`${small && ci !== side ? "hidden" : ""} ${small ? "animate-in fade-in slide-in-from-right-8 rtl:slide-in-from-left-8 duration-500 motion-reduce:animate-none" : ""} relative min-w-0 px-5 pt-7 pb-14 text-start sm:px-8 sm:pt-9 sm:pb-16 lg:min-h-[26rem] lg:px-10 lg:py-12 ${
                       ci === 0 ? "border-b border-ink/20 lg:border-b-0 lg:border-e" : ""
                     }`}
                     style={{
@@ -187,8 +229,8 @@ function RenovoPage() {
           <div className="sticky bottom-0 z-30 mx-auto mt-4 grid max-w-4xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-2 gap-y-1 border-t border-border bg-background px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] lg:static lg:mt-8 lg:gap-3 lg:border-0 lg:bg-transparent lg:p-0">
             <Button
               variant="outline"
-              onClick={() => turnPage(Math.max(0, page - 1))}
-              disabled={page === 0}
+              onClick={goPrev}
+              disabled={isFirst}
               className="h-auto min-h-12 min-w-0 whitespace-normal rounded-sm px-2 py-2 text-xs leading-snug tracking-normal uppercase lg:justify-self-start lg:px-3"
             >
               <ChevronLeft className="shrink-0 rtl:rotate-180" aria-hidden="true" />
@@ -223,10 +265,10 @@ function RenovoPage() {
               ))}
             </div>
 
-            {page < folios.length - 1 ? (
+            {!isLast ? (
               <Button
                 variant="outline"
-                onClick={() => turnPage(page + 1)}
+                onClick={goNext}
                 className="h-auto min-h-12 min-w-0 whitespace-normal rounded-sm px-2 py-2 text-xs leading-snug tracking-normal uppercase lg:justify-self-end lg:px-3"
               >
                 {t.renovo.next}
