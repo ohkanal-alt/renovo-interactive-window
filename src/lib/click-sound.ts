@@ -18,3 +18,22 @@ export function playClickSound() {
   audio.currentTime = 0;
   return audio.play().catch(() => {});
 }
+
+const cache = new Map<string, HTMLAudioElement>();
+
+/** Plays a short sound from public/ (book opening, page turning); call only from a user gesture. */
+export function playSound(url: string, volume = 0.8) {
+  if (typeof window === "undefined") return;
+  let a = cache.get(url);
+  if (!a) {
+    a = new Audio(url);
+    a.preload = "auto";
+    cache.set(url, a);
+  }
+  a.volume = volume;
+  a.currentTime = 0;
+  a.play().catch(() => {});
+}
+
+export const BOOK_OPEN_SOUND = "/som-abrir-livro.mp3";
+export const PAGE_TURN_SOUND = "/som-folio.mp3";

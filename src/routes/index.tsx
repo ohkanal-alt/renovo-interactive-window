@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
+import { playSound, BOOK_OPEN_SOUND, PAGE_TURN_SOUND } from "@/lib/click-sound";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, ChevronDown, BookOpen, X } from "lucide-react";
 
@@ -70,7 +71,9 @@ function RenovoPage() {
     };
   }, [opened, page, side]);
 
+  const flip = () => playSound(PAGE_TURN_SOUND);
   const turnPage = (nextPage: number) => {
+    if (nextPage !== page || side !== 0) flip();
     setPage(nextPage);
     setSide(0);
   };
@@ -78,12 +81,14 @@ function RenovoPage() {
   const isLast = page === folios.length - 1 && (!small || side === 1);
   const goPrev = () => {
     if (isFirst) return;
+    flip();
     if (small && side === 1) return setSide(0);
     setPage(page - 1);
     setSide(small ? 1 : 0);
   };
   const goNext = () => {
     if (isLast) return;
+    flip();
     if (small && side === 0) return setSide(1);
     setPage(page + 1);
     setSide(0);
@@ -142,7 +147,10 @@ function RenovoPage() {
             {!opened ? (
               <Button
                 variant="ghost"
-                onClick={() => setOpened(true)}
+                onClick={() => {
+                  playSound(BOOK_OPEN_SOUND);
+                  setOpened(true);
+                }}
                 aria-label={t.renovo.openBook}
                 className="group relative mx-auto block h-auto w-full max-w-[240px] overflow-hidden rounded-sm p-0 ring-1 ring-primary/25 transition-transform duration-700 sm:max-w-[340px] sm:hover:-translate-y-2 hover:ring-primary/50 motion-reduce:transition-none"
                 style={{ boxShadow: "var(--shadow-relic)" }}
@@ -217,7 +225,7 @@ function RenovoPage() {
                 type="button"
                 onClick={() => window.scrollBy({ top: window.innerHeight * 0.6, behavior: "smooth" })}
                 aria-label={t.renovo.scrollMore}
-                className="absolute bottom-36 left-1/2 flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full gilt-surface px-2 py-1 text-[0.6rem] font-bold text-primary-foreground uppercase shadow-lg animate-bounce motion-reduce:animate-none"
+                className="absolute bottom-[6.5rem] left-1/2 flex -translate-x-1/2 items-center gap-0.5 whitespace-nowrap rounded-full gilt-surface px-2 py-1 text-[0.6rem] font-bold text-primary-foreground uppercase shadow-lg animate-bounce motion-reduce:animate-none"
               >
                 {t.renovo.scrollMore}
                 <ChevronDown className="size-3" aria-hidden="true" />
