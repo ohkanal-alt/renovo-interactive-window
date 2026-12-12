@@ -17,3 +17,4 @@
 - Browser-tab titles and search summaries come from the i18n dictionary's meta section for each page, applied with usePageMeta; the language is mirrored into the adp-lang cookie and a pre-paint script reads it so the chosen language shows on first load instead of flashing Portuguese.
 - Links that open an external site play the shared click sound through playClickSound from src/lib/click-sound.ts; keep that audio and the book open/page-turn sounds (playSound) in the module (served from public/, not a CDN pointer, so the Worker build has it) instead of duplicating it per page.
 - The Aplicativo store link starts its departure delay after playClickSound settles, so first-load audio fetching cannot consume the playback window; preserve timer cleanup on unmount.
+- Preload the book-opening audio on Renovo mount without playing it; playback must remain in the opening gesture to avoid first-click fetch latency and respect browser permissions.

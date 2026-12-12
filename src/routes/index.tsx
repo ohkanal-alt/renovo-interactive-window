@@ -1,7 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { dictionaries, currentLang, useI18n, usePageMeta } from "@/lib/i18n";
-import { playSound, BOOK_OPEN_SOUND, PAGE_TURN_SOUND } from "@/lib/click-sound";
+import { playSound, prepareSound, BOOK_OPEN_SOUND, PAGE_TURN_SOUND } from "@/lib/click-sound";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight, ChevronDown, BookOpen, X } from "lucide-react";
 
@@ -37,6 +37,10 @@ function RenovoPage() {
   const [side, setSide] = useState(0);
   const [small, setSmall] = useState(false);
   const touchX = useRef<number | null>(null);
+
+  useEffect(() => {
+    prepareSound(BOOK_OPEN_SOUND);
+  }, []);
 
   useEffect(() => {
     const mql = window.matchMedia("(max-width: 1023px)");
