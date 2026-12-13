@@ -45,4 +45,4 @@ export function playSound(url: string, volume = 0.8) {
 }
 
 export const BOOK_OPEN_SOUND = "/som-abrir-livro.mp3?v=2";
-export const PAGE_TURN_SOUND = "/som-folio.mp3";
+export const PAGE_TURN_SOUND = "/som-folio.mp3?v=2";
