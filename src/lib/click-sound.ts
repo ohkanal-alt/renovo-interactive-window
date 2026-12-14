@@ -31,7 +31,7 @@ export function prepareSound(url: string) {
 }
 
 /** Plays a short sound from public/ (book opening, page turning); call only from a user gesture. */
-export function playSound(url: string, volume = 0.8) {
+export function playSound(url: string, volume = 0.64) {
   if (typeof window === "undefined") return;
   let a = cache.get(url);
   if (!a) {
