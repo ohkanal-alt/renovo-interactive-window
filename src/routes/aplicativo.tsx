@@ -127,19 +127,6 @@ function AplicativoPage() {
           <div className="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-4 text-center sm:gap-10">
             <div className="flex min-w-0 flex-col items-center">
               <img
-                src="/microsoft-store.webp"
-                alt={a.microsoftStore}
-                width={256}
-                height={256}
-                loading="lazy"
-                className="size-20 object-contain sm:size-24"
-              />
-              <div className="mt-3">
-                <StoreLink label={a.microsoftStore} href={MICROSOFT_STORE_URL} />
-              </div>
-            </div>
-            <div className="flex min-w-0 flex-col items-center">
-              <img
                 src="/app-web.png"
                 alt={a.appWeb}
                 width={256}
@@ -149,6 +136,19 @@ function AplicativoPage() {
               />
               <div className="mt-3">
                 <StoreLink label={a.multiplatform} href={APP_WEB_URL} />
+              </div>
+            </div>
+            <div className="flex min-w-0 flex-col items-center">
+              <img
+                src="/microsoft-store.webp"
+                alt={a.microsoftStore}
+                width={256}
+                height={256}
+                loading="lazy"
+                className="size-20 object-contain sm:size-24"
+              />
+              <div className="mt-3">
+                <StoreLink label={a.microsoftStore} href={MICROSOFT_STORE_URL} />
               </div>
             </div>
           </div>
