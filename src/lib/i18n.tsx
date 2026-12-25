@@ -669,7 +669,7 @@ const pt: Dict = {
     langsLabel: "Opção de idiomas — tradução parcial do conteúdo",
     langsList: "Inglês · Árabe · Hebraico",
     multi: "Aplicativo multiplataforma compatível com todos os dispositivos:",
-    multiSee: "VEJA",
+    multiSee: "VEJA:",
     attention: "Atenção! Necessário conexão à internet durante o uso do aplicativo.",
     warnLabel: "Advertência:",
     warn: 'O conteúdo apresentado neste App, é fruto do cruzamento de informações dos Escritos Sagrados [o segredo estava em todos] de algumas importantes Religiões. Mas a Ação do Paraíso esclarece que não possui nenhum vínculo legal com qualquer Instituição Religiosa mencionada em sua "narrativa" — conhecimento avançado do Plano Divino —, tanto neste website, quanto em seu app. De maneira que ela, se responsabiliza exclusiva e unicamente por suas interpretações das Profecias; e, ainda, por todos os dados de terceiros, trazido por ela, incluindo, o contexto qual é inserido.',
