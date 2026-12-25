@@ -671,7 +671,7 @@ const pt: Dict = {
     p4: "Então, não perca tempo, instale o ‘App Ação do Paraíso’ e boa jornada!",
     langsLabel: "Opção de idiomas — tradução parcial do conteúdo",
     langsList: "Inglês · Árabe · Hebraico",
-    multi: "Aplicativo multiplataforma compatível com todos os dispositivos:",
+    multi: "Aplicativo multiplataforma compatível com todos os dispositivos, ",
     multiSee: "VEJA:",
     microsoftStore: "Microsoft Store",
     appWeb: "App-Web",
