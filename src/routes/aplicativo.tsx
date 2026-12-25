@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 import dawn from "@/assets/dawn.jpg";
@@ -27,7 +27,7 @@ const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9nml362wgsnd?hl=p
 const APP_WEB_URL = "https://app-web.store/";
 const SOUND_MS = 700;
 
-function StoreLink({ label, href }: { label: string; href: string }) {
+function StoreLink({ label, href, children }: { label: string; href: string; children?: ReactNode }) {
   const [going, setGoing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const unmounted = useRef(false);
@@ -55,9 +55,10 @@ function StoreLink({ label, href }: { label: string; href: string }) {
     <a
       href={href}
       onClick={handleClick}
+      aria-label={children ? label : undefined}
       className="inline-flex min-h-11 items-center justify-center rounded-sm px-1 text-sm text-primary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
-      {label}
+      {children ?? label}
     </a>
   );
 }
@@ -126,6 +127,7 @@ function AplicativoPage() {
           </p>
           <div className="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-4 text-center sm:gap-10">
             <div className="flex min-w-0 flex-col items-center">
+              <StoreLink label={a.appWeb} href={APP_WEB_URL}>
               <img
                 src="/app-web.png"
                 alt={a.appWeb}
@@ -134,11 +136,13 @@ function AplicativoPage() {
                 loading="lazy"
                 className="size-20 object-contain sm:size-24"
               />
+              </StoreLink>
               <div className="mt-3">
                 <StoreLink label={a.multiplatform} href={APP_WEB_URL} />
               </div>
             </div>
             <div className="flex min-w-0 flex-col items-center">
+              <StoreLink label={a.microsoftStore} href={MICROSOFT_STORE_URL}>
               <img
                 src="/microsoft-store.webp"
                 alt={a.microsoftStore}
@@ -147,6 +151,7 @@ function AplicativoPage() {
                 loading="lazy"
                 className="size-20 object-contain sm:size-24"
               />
+              </StoreLink>
               <div className="mt-3">
                 <StoreLink label={a.microsoftStore} href={MICROSOFT_STORE_URL} />
               </div>
