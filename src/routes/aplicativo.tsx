@@ -23,10 +23,11 @@ export const Route = createFileRoute("/aplicativo")({
   component: AplicativoPage,
 });
 
-const STORE_URL = "https://app-web.store/";
+const MICROSOFT_STORE_URL = "https://apps.microsoft.com/detail/9nml362wgsnd?hl=pt-BR&gl=BR";
+const APP_WEB_URL = "https://app-web.store/";
 const SOUND_MS = 700;
 
-function StoreSeeLink({ label }: { label: string }) {
+function StoreLink({ label, href }: { label: string; href: string }) {
   const [going, setGoing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const unmounted = useRef(false);
@@ -40,20 +41,21 @@ function StoreSeeLink({ label }: { label: string }) {
   }, []);
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (going) return;
     setGoing(true);
     void playClickSound().then(() => {
       if (unmounted.current) return;
-      timer.current = window.setTimeout(() => window.location.assign(STORE_URL), SOUND_MS);
+      timer.current = window.setTimeout(() => window.location.assign(href), SOUND_MS);
     });
   };
 
   return (
     <a
-      href={STORE_URL}
+      href={href}
       onClick={handleClick}
-      className="text-primary underline underline-offset-4 hover:text-foreground"
+      className="inline-flex min-h-11 items-center justify-center rounded-sm px-1 text-sm text-primary transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
     >
       {label}
     </a>
@@ -120,8 +122,36 @@ function AplicativoPage() {
           <p className="mt-4 font-display text-2xl text-foreground">{a.langsList}</p>
           <p className="mt-2 text-xs tracking-widest text-muted-foreground">
             {a.multi}{" "}
-            <StoreSeeLink label={a.multiSee} />
+            {a.multiSee}
           </p>
+          <div className="mx-auto mt-8 grid max-w-sm grid-cols-2 gap-4 text-center sm:gap-10">
+            <div className="flex min-w-0 flex-col items-center">
+              <img
+                src="/microsoft-store.webp"
+                alt={a.microsoftStore}
+                width={256}
+                height={256}
+                loading="lazy"
+                className="size-20 object-contain sm:size-24"
+              />
+              <div className="mt-3">
+                <StoreLink label={a.microsoftStore} href={MICROSOFT_STORE_URL} />
+              </div>
+            </div>
+            <div className="flex min-w-0 flex-col items-center">
+              <img
+                src="/app-web.png"
+                alt={a.appWeb}
+                width={256}
+                height={256}
+                loading="lazy"
+                className="size-20 object-contain sm:size-24"
+              />
+              <div className="mt-3">
+                <StoreLink label={a.multiplatform} href={APP_WEB_URL} />
+              </div>
+            </div>
+          </div>
         </div>
 
         <p className="mt-10 text-sm text-primary">{a.attention}</p>
